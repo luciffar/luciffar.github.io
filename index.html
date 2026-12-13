@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
-<meta name="description" content="路西法遊戲廳 LuciffarPlay — 自製小遊戲大廳，免費線上玩，免下載。捕魚機、倖存者小英雄、水果合成大作戰等十款小遊戲。" />
+<meta name="description" content="路西法遊戲廳 LuciffarPlay — 自製小遊戲大廳，免費線上玩，免下載。捕魚機、倖存者小英雄、水果合成大作戰等十六款小遊戲。" />
 <link rel="icon" href="data:," />
 <title>路西法遊戲廳 LuciffarPlay</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -171,6 +171,12 @@
   .card.chess .exec:hover{background:#ffd873}
   .card.magic .exec:hover{background:#4dff88}
   .card.garden .exec:hover{background:#a5e05a}
+  .card.labyrinth .exec:hover{background:#ffd873}
+  .card.rhythm .exec:hover{background:#ff8ac2}
+  .card.g2048 .exec:hover{background:#ffb84d}
+  .card.snake .exec:hover{background:#ffe066}
+  .card.barrage .exec:hover{background:#7fdcff}
+  .card.tower .exec:hover{background:#b388ff}
 
   /* ---------- about / footer ---------- */
   .about{padding:56px 0 64px}
@@ -250,7 +256,7 @@
         <h1>路西法遊戲廳</h1>
         <p class="en-title mono">LuciffarPlay: Dawnstar Arcade</p>
         <p class="red">自製小遊戲大廳：免費線上玩，免下載</p>
-        <p class="ver mono">SYSTEM VERSION: 1.1.0 &nbsp;|&nbsp; 10 GAMES ONLINE</p>
+        <p class="ver mono">SYSTEM VERSION: 1.2.0 &nbsp;|&nbsp; 16 GAMES ONLINE</p>
         <div class="hero-actions">
           <a class="btn btn-white" href="#games">▶ 開始遊玩</a>
           <a class="btn btn-ghost" href="#about">關於本站</a>
@@ -262,7 +268,7 @@
       </div>
     </div>
     <div class="stats" aria-label="遊戲廳狀態">
-      <div class="stat"><b class="mono">10</b><span>款遊戲上線</span></div>
+      <div class="stat"><b class="mono">16</b><span>款遊戲上線</span></div>
       <div class="stat"><b class="mono">FREE</b><span>免費線上玩</span></div>
       <div class="stat"><b class="mono">NO DL</b><span>免下載 · 開頁即玩</span></div>
     </div>
@@ -416,6 +422,89 @@
           <a class="exec" href="https://luciffar.github.io/game/gardan.html" target="_blank" rel="noopener">EXECUTE <span class="play">▶ 立即遊玩</span></a>
         </div>
       </article>
+      <article class="card labyrinth">
+        <div class="cover">
+          <canvas data-cover="labyrinth" aria-label="星盤迷宮塔防示意圖：怪物沿迷宮路徑走向星核" role="img"></canvas>
+          <span class="badge mono">● ONLINE</span>
+        </div>
+        <div class="card-body">
+          <h3>星盤迷宮塔防</h3>
+          <p class="genre">迷宮塔防</p>
+          <p class="en mono">Labyrinth Defense</p>
+          <p class="desc">用星箭塔、冰霜塔、星爆塔圍出迷宮，逼怪物繞遠路走向星核。路徑即時預覽、封死會被擋下，撐過 10 波含 Boss 的進攻。</p>
+          <a class="exec" href="https://luciffar.github.io/game/labyrinth.html" target="_blank" rel="noopener">EXECUTE <span class="play">▶ 立即遊玩</span></a>
+        </div>
+      </article>
+
+      <article class="card rhythm">
+        <div class="cover">
+          <canvas data-cover="rhythm" aria-label="星芒節奏示意圖：音符沿四條軌道落下" role="img"></canvas>
+          <span class="badge mono">● ONLINE</span>
+        </div>
+        <div class="card-body">
+          <h3>星芒節奏</h3>
+          <p class="genre">節奏音遊</p>
+          <p class="en mono">Star Rhythm</p>
+          <p class="desc">跟著《星芒之歌》的節拍，音符落到判定線時按下 D／F／J／K 或點按軌道。完美、連擊、準確率，挑戰 S 級評級，普通與困難兩種難度。</p>
+          <a class="exec" href="https://luciffar.github.io/game/archery.html" target="_blank" rel="noopener">EXECUTE <span class="play">▶ 立即遊玩</span></a>
+        </div>
+      </article>
+
+      <article class="card g2048">
+        <div class="cover">
+          <canvas data-cover="g2048" aria-label="星盤2048示意圖：數字方塊在棋盤上合併" role="img"></canvas>
+          <span class="badge mono">● ONLINE</span>
+        </div>
+        <div class="card-body">
+          <h3>星盤2048</h3>
+          <p class="genre">數字合成</p>
+          <p class="en mono">Star 2048</p>
+          <p class="desc">滑動合併相同數字，方塊從深藍一路升到金色星核。合出 2048 還能繼續挑戰，失手了有一步悔棋。手機滑動、方向鍵都能玩。</p>
+          <a class="exec" href="https://luciffar.github.io/game/2048.html" target="_blank" rel="noopener">EXECUTE <span class="play">▶ 立即遊玩</span></a>
+        </div>
+      </article>
+
+      <article class="card snake">
+        <div class="cover">
+          <canvas data-cover="snake" aria-label="星蛇大作戰示意圖：金蛇在圓形星盤場中游動" role="img"></canvas>
+          <span class="badge mono">● ONLINE</span>
+        </div>
+        <div class="card-body">
+          <h3>星蛇大作戰</h3>
+          <p class="genre">圓盤競技</p>
+          <p class="en mono">Star Snake</p>
+          <p class="desc">金蛇在圓形星盤場吃星光變長，和 9 條電腦蛇同場競技。按住加速衝刺，頭撞敵身就陣亡，排行榜與小地圖隨時掌握戰況。</p>
+          <a class="exec" href="https://luciffar.github.io/game/snake.html" target="_blank" rel="noopener">EXECUTE <span class="play">▶ 立即遊玩</span></a>
+        </div>
+      </article>
+
+      <article class="card barrage">
+        <div class="cover">
+          <canvas data-cover="barrage" aria-label="星芒彈幕示意圖：戰機在彈幕中穿梭射擊" role="img"></canvas>
+          <span class="badge mono">● ONLINE</span>
+        </div>
+        <div class="card-body">
+          <h3>星芒彈幕</h3>
+          <p class="genre">彈幕射擊</p>
+          <p class="en mono">Star Barrage</p>
+          <p class="desc">拖曳或方向鍵移動、自動射擊，迎戰 3 波敵軍與 Boss 星核守衛者的扇形、環形、螺旋彈幕。擦彈得分，危急時放清屏炸彈。</p>
+          <a class="exec" href="https://luciffar.github.io/game/barrage.html" target="_blank" rel="noopener">EXECUTE <span class="play">▶ 立即遊玩</span></a>
+        </div>
+      </article>
+
+      <article class="card tower">
+        <div class="cover">
+          <canvas data-cover="tower" aria-label="星盤爬塔示意圖：高塔與手牌卡片" role="img"></canvas>
+          <span class="badge mono">● ONLINE</span>
+        </div>
+        <div class="card-body">
+          <h3>星盤爬塔</h3>
+          <p class="genre">卡牌爬塔</p>
+          <p class="en mono">Star Tower</p>
+          <p class="desc">每回合抽 5 張牌、3 點能量出牌，看準敵人的攻擊、防禦、蓄力預告應對。打贏一層三選一新卡，爬上 5 層挑戰 Boss。</p>
+          <a class="exec" href="https://luciffar.github.io/game/tower.html" target="_blank" rel="noopener">EXECUTE <span class="play">▶ 立即遊玩</span></a>
+        </div>
+      </article>
     </div>
   </section>
 
@@ -425,7 +514,7 @@
       <h2>📜 關於本站</h2>
       <p class="en mono">About LuciffarPlay</p>
       <p><strong>路西法遊戲廳 LuciffarPlay</strong> 是自製小遊戲大廳，所有遊戲免費線上玩、免下載，手機和電腦打開就能玩。</p>
-      <p>目前收錄十款：《捕魚機》、《倖存者小英雄》、《守城小英雄》、《水果合成大作戰》、《星芒打磚塊》、《寶石星盤》、《星盤彈珠台》、《小英雄自動戰棋》、《星盤魔法商店》、《花園守衛戰》。新遊戲會陸續加入，敬請期待。</p>
+      <p>目前收錄十六款：《捕魚機》、《倖存者小英雄》、《守城小英雄》、《水果合成大作戰》、《星芒打磚塊》、《寶石星盤》、《星盤彈珠台》、《小英雄自動戰棋》、《星盤魔法商店》、《花園守衛戰》、《星盤迷宮塔防》、《星芒節奏》、《星盤2048》、《星蛇大作戰》、《星芒彈幕》、《星盤爬塔》。新遊戲會陸續加入，敬請期待。</p>
     </div>
   </section>
 
@@ -1184,7 +1273,315 @@
     }
   }
 
-  var painters = {fish:drawFish, survivor:drawSurvivor, castle:drawCastle, fruit:drawFruit, brick:drawBrick, gem:drawGem, pinball:drawPinball, chess:drawChess, magic:drawMagic, garden:drawGarden};
+
+  function drawLabyrinth(ctx,W,H,t){
+    bgGrad(ctx,W,H,"#14213a","#0a1224");
+    var cols=8,rows=5,cw=W/cols,ch=H/rows;
+    ctx.strokeStyle="rgba(120,170,255,.16)";ctx.lineWidth=1;
+    for(var i=1;i<cols;i++){ctx.beginPath();ctx.moveTo(i*cw,0);ctx.lineTo(i*cw,H);ctx.stroke();}
+    for(var j=1;j<rows;j++){ctx.beginPath();ctx.moveTo(0,j*ch);ctx.lineTo(W,j*ch);ctx.stroke();}
+    var path=[[0,0],[1,0],[2,0],[2,1],[2,2],[3,2],[4,2],[4,1],[5,1],[6,1],[6,2],[6,3],[5,3],[4,3],[4,4],[5,4],[6,4],[7,4]];
+    var onPath={};
+    path.forEach(function(c){onPath[c[0]+","+c[1]]=1;});
+    ctx.fillStyle="rgba(240,192,64,.10)";
+    path.forEach(function(c){ctx.fillRect(c[0]*cw+2,c[1]*ch+2,cw-4,ch-4);});
+    var towers=[[1,1,"#3ec6ff"],[3,1,"#b388ff"],[5,2,"#7fdcff"],[3,3,"#ff8a3c"],[1,3,"#3ec6ff"],[7,2,"#b388ff"],[5,0,"#ff8a3c"],[2,4,"#7fdcff"]];
+    towers.forEach(function(tw,idx){
+      var x=(tw[0]+.5)*cw,y=(tw[1]+.5)*ch,r=Math.min(cw,ch)*.34;
+      ctx.fillStyle="#232c42";ctx.fillRect(x-r,y-r*.4,r*2,r*1.3);
+      ctx.fillStyle=tw[2];
+      ctx.beginPath();ctx.moveTo(x,y-r*1.25);ctx.lineTo(x+r*.85,y-r*.35);ctx.lineTo(x-r*.85,y-r*.35);ctx.closePath();ctx.fill();
+      ctx.globalAlpha=.5+.5*Math.sin(t*.005+idx*1.7);
+      ctx.fillStyle="#fff";ctx.beginPath();ctx.arc(x,y-r*.72,3,0,6.29);ctx.fill();ctx.globalAlpha=1;
+    });
+    ctx.fillStyle="#ffd873";
+    for(var d=0;d<path.length;d++){
+      var prog=((t*.00022+d/path.length)%1);
+      var fi=prog*(path.length-1),i0=Math.floor(fi),fr=fi-i0;
+      var a=path[i0],b=path[Math.min(i0+1,path.length-1)];
+      var dx=(a[0]+(b[0]-a[0])*fr+.5)*cw,dy=(a[1]+(b[1]-a[1])*fr+.5)*ch;
+      ctx.globalAlpha=.35+.65*fr;
+      ctx.beginPath();ctx.arc(dx,dy,3.2,0,6.29);ctx.fill();
+    }
+    ctx.globalAlpha=1;
+    var px=(0.5)*cw,py=(0.5)*ch;
+    ctx.strokeStyle="#b388ff";ctx.lineWidth=3;
+    ctx.beginPath();ctx.ellipse(px,py,cw*.30,ch*.38,0,0,6.29);ctx.stroke();
+    ctx.strokeStyle="rgba(179,136,255,.5)";ctx.lineWidth=2;
+    ctx.beginPath();ctx.ellipse(px,py,cw*.18,ch*.24,t*.002,0,6.29);ctx.stroke();
+    var kx=7.5*cw,ky=4.5*ch,kr=Math.min(cw,ch)*.30*(1+Math.sin(t*.006)*.08);
+    var g=ctx.createRadialGradient(kx,ky,1,kx,ky,kr*2.4);
+    g.addColorStop(0,"#fff6d8");g.addColorStop(.35,"#ffd873");g.addColorStop(1,"rgba(255,216,115,0)");
+    ctx.fillStyle=g;ctx.beginPath();ctx.arc(kx,ky,kr*2.4,0,6.29);ctx.fill();
+    ctx.fillStyle="#ffd873";
+    ctx.beginPath();
+    ctx.moveTo(kx,ky-kr);ctx.quadraticCurveTo(kx+kr*.22,ky-kr*.22,kx+kr,ky);
+    ctx.quadraticCurveTo(kx+kr*.22,ky+kr*.22,kx,ky+kr);
+    ctx.quadraticCurveTo(kx-kr*.22,ky+kr*.22,kx-kr,ky);
+    ctx.quadraticCurveTo(kx-kr*.22,ky-kr*.22,kx,ky-kr);
+    ctx.fill();
+    var mp=((t*.00009)%1)*(path.length-1),mi=Math.floor(mp),mf=mp-mi;
+    var ma=path[mi],mb=path[Math.min(mi+1,path.length-1)];
+    var mx=(ma[0]+(mb[0]-ma[0])*mf+.5)*cw,my=(ma[1]+(mb[1]-ma[1])*mf+.5)*ch;
+    ctx.fillStyle="#8be04e";
+    ctx.beginPath();ctx.arc(mx,my,Math.min(cw,ch)*.26,Math.PI,0);ctx.lineTo(mx+Math.min(cw,ch)*.26,my+4);ctx.lineTo(mx-Math.min(cw,ch)*.26,my+4);ctx.closePath();ctx.fill();
+    ctx.fillStyle="#12240f";
+    ctx.beginPath();ctx.arc(mx-4,my-4,2.4,0,6.29);ctx.fill();
+    ctx.beginPath();ctx.arc(mx+4,my-4,2.4,0,6.29);ctx.fill();
+  }
+
+  function drawRhythm(ctx,W,H,t){
+    bgGrad(ctx,W,H,"#2a0f2e","#150818");
+    var lanes=4,lw=W*.15,x0=(W-lw*lanes)/2;
+    var colors=["#3ec6ff","#ff8ac2","#ffd23c","#8be04e"];
+    for(var l=0;l<lanes;l++){
+      ctx.fillStyle=l%2?"rgba(255,255,255,.045)":"rgba(0,0,0,.18)";
+      ctx.fillRect(x0+l*lw,0,lw,H);
+      ctx.strokeStyle="rgba(255,138,194,.28)";ctx.lineWidth=1.4;
+      ctx.beginPath();ctx.moveTo(x0+l*lw,0);ctx.lineTo(x0+l*lw,H);ctx.stroke();
+    }
+    ctx.beginPath();ctx.moveTo(x0+lanes*lw,0);ctx.lineTo(x0+lanes*lw,H);ctx.stroke();
+    var hitY=H*.84;
+    ctx.strokeStyle="rgba(255,255,255,.75)";ctx.lineWidth=2.4;
+    ctx.beginPath();ctx.moveTo(x0-8,hitY);ctx.lineTo(x0+lanes*lw+8,hitY);ctx.stroke();
+    for(var r=0;r<lanes;r++){
+      var rx=x0+(r+.5)*lw;
+      ctx.strokeStyle=colors[r];ctx.lineWidth=3;
+      ctx.beginPath();ctx.arc(rx,hitY,lw*.30,0,6.29);ctx.stroke();
+      var pulse=.5+.5*Math.sin(t*.007+r*1.6);
+      ctx.globalAlpha=.25+.45*pulse;ctx.fillStyle=colors[r];
+      ctx.beginPath();ctx.arc(rx,hitY,lw*.30,0,6.29);ctx.fill();ctx.globalAlpha=1;
+    }
+    var notes=[[0,.05],[2,.22],[1,.40],[3,.55],[1,.70],[2,.86],[0,.95],[3,.14],[2,.62],[0,.48]];
+    notes.forEach(function(n,idx){
+      var prog=((t*.00042+n[1])%1);
+      var nx=x0+(n[0]+.5)*lw,ny=-H*.06+prog*(hitY+H*.06);
+      var nr=lw*.26;
+      var g=ctx.createRadialGradient(nx,ny,1,nx,ny,nr*2.1);
+      g.addColorStop(0,"#ffffff");g.addColorStop(.4,colors[n[0]]);g.addColorStop(1,"rgba(0,0,0,0)");
+      ctx.fillStyle=g;ctx.beginPath();ctx.arc(nx,ny,nr*2.1,0,6.29);ctx.fill();
+      ctx.fillStyle=colors[n[0]];
+      ctx.beginPath();
+      ctx.moveTo(nx,ny-nr);ctx.quadraticCurveTo(nx+nr*.25,ny-nr*.25,nx+nr,ny);
+      ctx.quadraticCurveTo(nx+nr*.25,ny+nr*.25,nx,ny+nr);
+      ctx.quadraticCurveTo(nx-nr*.25,ny+nr*.25,nx-nr,ny);
+      ctx.quadraticCurveTo(nx-nr*.25,ny-nr*.25,nx,ny-nr);
+      ctx.fill();
+    });
+    ctx.fillStyle="#ffd873";
+    for(var s=0;s<14;s++){
+      ctx.globalAlpha=.25+.65*Math.abs(Math.sin(t*.002+s*1.9));
+      ctx.beginPath();ctx.arc(((s*53)%100)/100*W,((s*29)%90)/100*H,1.8,0,6.29);ctx.fill();
+    }
+    ctx.globalAlpha=1;
+  }
+
+  function draw2048(ctx,W,H,t){
+    bgGrad(ctx,W,H,"#1a2440","#0c1226");
+    var size=Math.min(W,H)*.88,cell=size/4,gap=size*.028;
+    var x0=(W-size)/2,y0=(H-size)/2;
+    ctx.fillStyle="rgba(255,255,255,.05)";
+    ctx.beginPath();
+    if(ctx.roundRect)ctx.roundRect(x0-gap,y0-gap,size+gap*2,size+gap*2,14);else ctx.rect(x0-gap,y0-gap,size+gap*2,size+gap*2);
+    ctx.fill();
+    var tiles=[
+      [2,4,8,16],[32,64,128,256],[512,1024,2048,4],[8,16,32,2]
+    ];
+    var palette={2:"#2b4a7a",4:"#2f6db3",8:"#2fa8b3",16:"#2fb36b",32:"#8be04e",64:"#ffd23c",128:"#ffb84d",256:"#ff8a3c",512:"#ff6b4d",1024:"#ff5252",2048:"#f0c040"};
+    ctx.textAlign="center";ctx.textBaseline="middle";
+    for(var r=0;r<4;r++)for(var c=0;c<4;c++){
+      var v=tiles[r][c];
+      var slide=(r===1)?Math.sin(t*.0022)*cell*.06:0;
+      var x=x0+c*cell+gap/2+slide,y=y0+r*cell+gap/2;
+      var w=cell-gap,h=cell-gap;
+      if(v===2048){
+        var g=ctx.createRadialGradient(x+w/2,y+h/2,2,x+w/2,y+h/2,w*.95);
+        g.addColorStop(0,"rgba(255,230,150,.85)");g.addColorStop(1,"rgba(240,192,64,0)");
+        ctx.fillStyle=g;ctx.beginPath();ctx.arc(x+w/2,y+h/2,w*.95,0,6.29);ctx.fill();
+      }
+      ctx.fillStyle=palette[v];
+      ctx.beginPath();
+      if(ctx.roundRect)ctx.roundRect(x,y,w,h,8);else ctx.rect(x,y,w,h);
+      ctx.fill();
+      ctx.fillStyle="rgba(255,255,255,.28)";ctx.fillRect(x+3,y+3,w-6,4);
+      ctx.fillStyle=v>=64?"#241a04":"#ffffff";
+      ctx.font="900 "+Math.round(cell*(v>=1000?.30:v>=100?.36:.44))+"px 'Noto Sans TC',sans-serif";
+      ctx.fillText(String(v),x+w/2,y+h/2+1);
+    }
+    ctx.fillStyle="#ffe9b0";
+    for(var s=0;s<7;s++){
+      var sa=s/7*6.28+t*.0016;
+      var sx=x0+2.5*cell+Math.cos(sa)*cell*.72,sy=y0+2.5*cell+Math.sin(sa)*cell*.72;
+      ctx.globalAlpha=.35+.65*Math.abs(Math.sin(t*.005+s));
+      ctx.beginPath();ctx.arc(sx,sy,2.4,0,6.29);ctx.fill();
+    }
+    ctx.globalAlpha=1;
+  }
+
+  function drawSnake(ctx,W,H,t){
+    bgGrad(ctx,W,H,"#0d2136","#061222");
+    var cx=W/2,cy=H/2,R=Math.min(W,H)*.46;
+    ctx.fillStyle="rgba(62,198,255,.06)";
+    ctx.beginPath();ctx.arc(cx,cy,R,0,6.29);ctx.fill();
+    ctx.strokeStyle="rgba(240,192,64,.65)";ctx.lineWidth=2.4;ctx.setLineDash([8,7]);
+    ctx.lineDashOffset=-t*.02;
+    ctx.beginPath();ctx.arc(cx,cy,R,0,6.29);ctx.stroke();ctx.setLineDash([]);
+    ctx.strokeStyle="rgba(62,198,255,.25)";ctx.lineWidth=1.4;
+    ctx.beginPath();ctx.arc(cx,cy,R*.68,0,6.29);ctx.stroke();
+    ctx.beginPath();ctx.arc(cx,cy,R*.38,0,6.29);ctx.stroke();
+    for(var s=0;s<26;s++){
+      var sa=(s*137.5)%360*Math.PI/180,sr=R*(.18+((s*41)%72)/100);
+      ctx.fillStyle=s%3?"#ffe9b0":"#7fdcff";
+      ctx.globalAlpha=.35+.65*Math.abs(Math.sin(t*.003+s*1.4));
+      ctx.beginPath();ctx.arc(cx+Math.cos(sa)*sr,cy+Math.sin(sa)*sr,s%4===0?3:2,0,6.29);ctx.fill();
+    }
+    ctx.globalAlpha=1;
+    function snake(phase,rad,col,headCol,segs,segR,speed){
+      for(var i=segs-1;i>=0;i--){
+        var a=phase+t*speed-i*.085;
+        var rr=rad+Math.sin(t*.0022-i*.35+phase)*R*.05;
+        var x=cx+Math.cos(a)*rr,y=cy+Math.sin(a)*rr*.92;
+        var r=segR*(1-i/(segs*1.7));
+        ctx.fillStyle=i===0?headCol:col;
+        ctx.beginPath();ctx.arc(x,y,r,0,6.29);ctx.fill();
+        if(i===0){
+          ctx.fillStyle="#fff";
+          ctx.beginPath();ctx.arc(x+Math.cos(a+1.2)*r*.45,y+Math.sin(a+1.2)*r*.45,r*.30,0,6.29);ctx.fill();
+          ctx.beginPath();ctx.arc(x+Math.cos(a-1.2)*r*.45,y+Math.sin(a-1.2)*r*.45,r*.30,0,6.29);ctx.fill();
+          ctx.fillStyle="#14202e";
+          ctx.beginPath();ctx.arc(x+Math.cos(a+1.2)*r*.52,y+Math.sin(a+1.2)*r*.52,r*.15,0,6.29);ctx.fill();
+          ctx.beginPath();ctx.arc(x+Math.cos(a-1.2)*r*.52,y+Math.sin(a-1.2)*r*.52,r*.15,0,6.29);ctx.fill();
+        }
+      }
+    }
+    snake(2.4,R*.72,"#3ec6ff","#7fdcff",11,H*.040,.00055);
+    snake(4.6,R*.34,"#b388ff","#d3b8ff",9,H*.036,-.00075);
+    snake(0,R*.55,"#f0c040","#ffd873",17,H*.052,.00085);
+  }
+
+  function drawBarrage(ctx,W,H,t){
+    bgGrad(ctx,W,H,"#0a1030","#05071a");
+    ctx.fillStyle="#cfe8ff";
+    for(var s=0;s<30;s++){
+      var sx=((s*47)%100)/100*W;
+      var sy=(((s*31)%100)/100*H+t*.045*(1+s%3*.5))%(H+8)-4;
+      ctx.globalAlpha=.3+.7*Math.abs(Math.sin(t*.002+s));
+      ctx.fillRect(sx,sy,2,2+(s%3)*3);
+    }
+    ctx.globalAlpha=1;
+    var bx=W*.5,by=H*.20+Math.sin(t*.002)*4,br=H*.15;
+    var g=ctx.createRadialGradient(bx,by,2,bx,by,br*2.2);
+    g.addColorStop(0,"rgba(255,120,160,.5)");g.addColorStop(1,"rgba(255,120,160,0)");
+    ctx.fillStyle=g;ctx.beginPath();ctx.arc(bx,by,br*2.2,0,6.29);ctx.fill();
+    ctx.fillStyle="#3a2d5e";
+    ctx.beginPath();ctx.arc(bx,by,br,0,6.29);ctx.fill();
+    ctx.strokeStyle="#ff6b9d";ctx.lineWidth=3;
+    ctx.beginPath();ctx.arc(bx,by,br,0,6.29);ctx.stroke();
+    ctx.fillStyle="#ffd873";
+    ctx.beginPath();
+    ctx.moveTo(bx,by-br*.55);ctx.quadraticCurveTo(bx+br*.14,by-br*.14,bx+br*.55,by);
+    ctx.quadraticCurveTo(bx+br*.14,by+br*.14,bx,by+br*.55);
+    ctx.quadraticCurveTo(bx-br*.14,by+br*.14,bx-br*.55,by);
+    ctx.quadraticCurveTo(bx-br*.14,by-br*.14,bx,by-br*.55);
+    ctx.fill();
+    for(var ring=0;ring<2;ring++){
+      var n=14;
+      for(var i=0;i<n;i++){
+        var a=i/n*6.283+t*.0009*(ring?-1:1)+ring*.4;
+        var rr=br*(1.7+ring*.85)+Math.sin(t*.003+i)*3;
+        ctx.fillStyle=ring?"#ff8ac2":"#ffb3cd";
+        ctx.beginPath();ctx.arc(bx+Math.cos(a)*rr,by+Math.sin(a)*rr*.82,3.4,0,6.29);ctx.fill();
+      }
+    }
+    var foes=[[.16,.16],[.84,.16],[.26,.36],[.74,.36]];
+    foes.forEach(function(f,idx){
+      var fx=f[0]*W+Math.sin(t*.003+idx*2)*5,fy=f[1]*H,r=H*.055;
+      ctx.fillStyle="#ff5252";
+      ctx.beginPath();ctx.moveTo(fx,fy+r);ctx.lineTo(fx-r,fy-r*.7);ctx.lineTo(fx+r,fy-r*.7);ctx.closePath();ctx.fill();
+      ctx.fillStyle="#ffd873";ctx.beginPath();ctx.arc(fx,fy-r*.15,r*.28,0,6.29);ctx.fill();
+    });
+    var px=W*.5+Math.sin(t*.0018)*W*.16,py=H*.86;
+    ctx.strokeStyle="#7fdcff";ctx.lineWidth=3;ctx.lineCap="round";
+    for(var b=0;b<5;b++){
+      var prog=((t*.0011+b*.2)%1);
+      var bulletY=py-H*.10-prog*(py-by-br-H*.08);
+      [-1,0,1].forEach(function(off){
+        ctx.globalAlpha=1-prog*.5;
+        ctx.beginPath();
+        ctx.moveTo(px+off*13+off*prog*22,bulletY+9);
+        ctx.lineTo(px+off*13+off*prog*22,bulletY-7);
+        ctx.stroke();
+      });
+    }
+    ctx.globalAlpha=1;ctx.lineCap="butt";
+    ctx.fillStyle="#e8ecf4";
+    ctx.beginPath();
+    ctx.moveTo(px,py-H*.11);ctx.lineTo(px+W*.045,py+H*.05);ctx.lineTo(px+W*.018,py+H*.025);
+    ctx.lineTo(px-W*.018,py+H*.025);ctx.lineTo(px-W*.045,py+H*.05);ctx.closePath();ctx.fill();
+    ctx.fillStyle="#3ec6ff";
+    ctx.beginPath();ctx.ellipse(px,py-H*.035,W*.014,H*.035,0,0,6.29);ctx.fill();
+    var flame=H*(.05+.02*Math.sin(t*.02));
+    ctx.fillStyle="#ffb84d";
+    ctx.beginPath();ctx.moveTo(px-6,py+H*.045);ctx.quadraticCurveTo(px,py+H*.045+flame,px+6,py+H*.045);ctx.closePath();ctx.fill();
+  }
+
+  function drawTower(ctx,W,H,t){
+    bgGrad(ctx,W,H,"#1c1436","#0d0920");
+    ctx.fillStyle="#ffe9b0";
+    for(var s=0;s<20;s++){
+      ctx.globalAlpha=.25+.7*Math.abs(Math.sin(t*.0016+s*1.8));
+      ctx.beginPath();ctx.arc(((s*59)%100)/100*W,((s*23)%70)/100*H,1.7,0,6.29);ctx.fill();
+    }
+    ctx.globalAlpha=1;
+    var tx=W*.62,base=H*.96,tw=W*.30;
+    var floors=5,fh=H*.155;
+    for(var f=0;f<floors;f++){
+      var w=tw*(1-f*.09),y=base-(f+1)*fh;
+      ctx.fillStyle=f%2?"#3a3358":"#443b68";
+      ctx.fillRect(tx-w/2,y,w,fh-3);
+      ctx.strokeStyle="rgba(179,136,255,.35)";ctx.lineWidth=1.4;
+      ctx.strokeRect(tx-w/2,y,w,fh-3);
+      var lit=(f===floors-1)||(Math.sin(t*.002+f*2.2)>-.2);
+      ctx.fillStyle=lit?"#ffd873":"#241d42";
+      ctx.beginPath();
+      ctx.arc(tx,y+fh*.42,fh*.20,Math.PI,0);
+      ctx.lineTo(tx+fh*.20,y+fh*.78);ctx.lineTo(tx-fh*.20,y+fh*.78);ctx.closePath();ctx.fill();
+    }
+    var topY=base-floors*fh;
+    ctx.fillStyle="#5b3df0";
+    ctx.beginPath();ctx.moveTo(tx-tw*.42,topY);ctx.lineTo(tx,topY-H*.20);ctx.lineTo(tx+tw*.42,topY);ctx.closePath();ctx.fill();
+    var orbY=topY-H*.20-6+Math.sin(t*.004)*3;
+    var g=ctx.createRadialGradient(tx,orbY,1,tx,orbY,26);
+    g.addColorStop(0,"#fff");g.addColorStop(.35,"#b388ff");g.addColorStop(1,"rgba(179,136,255,0)");
+    ctx.fillStyle=g;ctx.beginPath();ctx.arc(tx,orbY,26,0,6.29);ctx.fill();
+    var cards=[{a:-.42,c:"#ff5252",sym:"劍"},{a:-.14,c:"#3ec6ff",sym:"盾"},{a:.14,c:"#ffd23c",sym:"星"},{a:.42,c:"#8be04e",sym:"藥"}];
+    var handX=W*.27,handY=H*1.02,cw2=W*.17,ch2=H*.52;
+    cards.forEach(function(card,idx){
+      var lift=(idx===1)?Math.sin(t*.003)*5-5:0;
+      ctx.save();ctx.translate(handX,handY);ctx.rotate(card.a);ctx.translate(0,-ch2*.62+lift);
+      ctx.fillStyle="#17122c";
+      ctx.beginPath();
+      if(ctx.roundRect)ctx.roundRect(-cw2/2,-ch2/2,cw2,ch2,9);else ctx.rect(-cw2/2,-ch2/2,cw2,ch2);
+      ctx.fill();
+      ctx.strokeStyle=card.c;ctx.lineWidth=2.6;ctx.stroke();
+      ctx.fillStyle=card.c;
+      ctx.beginPath();ctx.arc(0,-ch2*.16,cw2*.27,0,6.29);ctx.fill();
+      ctx.fillStyle="#17122c";
+      ctx.font="900 "+Math.round(cw2*.34)+"px 'Noto Sans TC',sans-serif";
+      ctx.textAlign="center";ctx.textBaseline="middle";
+      ctx.fillText(card.sym,0,-ch2*.16+1);
+      ctx.fillStyle="rgba(255,255,255,.55)";
+      ctx.fillRect(-cw2*.32,ch2*.12,cw2*.64,4);
+      ctx.fillRect(-cw2*.32,ch2*.24,cw2*.45,4);
+      ctx.fillStyle="#ffd873";
+      ctx.beginPath();ctx.arc(-cw2/2+11,-ch2/2+11,8,0,6.29);ctx.fill();
+      ctx.fillStyle="#241a04";ctx.font="900 11px sans-serif";
+      ctx.fillText(String(idx%3),-cw2/2+11,-ch2/2+11.5);
+      ctx.restore();
+    });
+  }
+
+  var painters = {fish:drawFish, survivor:drawSurvivor, castle:drawCastle, fruit:drawFruit, brick:drawBrick, gem:drawGem, pinball:drawPinball, chess:drawChess, magic:drawMagic, garden:drawGarden, labyrinth:drawLabyrinth, rhythm:drawRhythm, g2048:draw2048, snake:drawSnake, barrage:drawBarrage, tower:drawTower};
   var covers = Array.prototype.slice.call(document.querySelectorAll("[data-cover]"));
   var visible = new Set();
   if ("IntersectionObserver" in window){
