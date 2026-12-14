@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
-<meta name="description" content="路西法遊戲廳 LuciffarPlay，免費線上小遊戲大廳，免下載玩捕魚機、倖存者小英雄、守城小英雄等 16 款小遊戲。有人搜尋路西法遊戲、路西法遊戲聽，也是同一個網站。" />
+<meta name="description" content="路西法遊戲廳 LuciffarPlay，免費線上小遊戲大廳，免下載玩星盤立直麻將、捕魚機、倖存者小英雄、守城小英雄等 17 款小遊戲。有人搜尋路西法遊戲、路西法遊戲聽，也是同一個網站。" />
 <link rel="icon" href="data:," />
 <title>路西法遊戲廳 LuciffarPlay | 免費線上小遊戲</title>
 <script type="application/ld+json">
@@ -25,7 +25,7 @@
       "name": "路西法遊戲是什麼？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "路西法遊戲就是路西法遊戲廳 LuciffarPlay，免費線上小遊戲大廳，免下載就能玩捕魚機、倖存者小英雄、守城小英雄等 16 款小遊戲。"
+        "text": "路西法遊戲就是路西法遊戲廳 LuciffarPlay，免費線上小遊戲大廳，免下載就能玩星盤立直麻將、捕魚機、倖存者小英雄、守城小英雄等 17 款小遊戲。"
       }
     }
   ]
@@ -202,6 +202,8 @@
   .card.snake .exec:hover{background:#ffe066}
   .card.barrage .exec:hover{background:#7fdcff}
   .card.tower .exec:hover{background:#b388ff}
+  .card.mahjong{border-color:var(--gold-dim);box-shadow:0 0 0 1px rgba(240,192,64,.18),0 14px 34px rgba(0,0,0,.45)}
+  .card.mahjong .exec:hover{background:#ff8ac2}
 
   /* ---------- about / footer ---------- */
   .about{padding:56px 0 64px}
@@ -281,7 +283,7 @@
         <p class="sys mono">&gt; DAWNSTAR ARCADE // SYSTEM ONLINE</p>
         <h1>路西法遊戲廳<span class="en-title mono">LuciffarPlay: Dawnstar Arcade</span></h1>
         <p class="red">自製小遊戲大廳：免費線上玩，免下載</p>
-        <p class="ver mono">SYSTEM VERSION: 1.2.0 &nbsp;|&nbsp; 16 GAMES ONLINE</p>
+        <p class="ver mono">SYSTEM VERSION: 1.3.0 &nbsp;|&nbsp; 17 GAMES ONLINE</p>
         <div class="hero-actions">
           <a class="btn btn-white" href="#games">▶ 開始遊玩</a>
           <a class="btn btn-ghost" href="#about">關於本站</a>
@@ -293,7 +295,7 @@
       </div>
     </div>
     <div class="stats" aria-label="遊戲廳狀態">
-      <div class="stat"><b class="mono">16</b><span>款遊戲上線</span></div>
+      <div class="stat"><b class="mono">17</b><span>款遊戲上線</span></div>
       <div class="stat"><b class="mono">FREE</b><span>免費線上玩</span></div>
       <div class="stat"><b class="mono">NO DL</b><span>免下載 · 開頁即玩</span></div>
     </div>
@@ -305,7 +307,7 @@
       <h2>🛡️ 遊戲模組</h2>
       <span class="en mono">(Active Game Deck)</span>
     </div>
-    <p class="sec-sub">選一款，點 EXECUTE 直接開玩。手機、電腦都能玩。</p>
+    <p class="sec-sub">本期主推《星盤立直麻將》：情緒價值給滿的日系 13 張麻將，立直後三倍加速。選一款，點 EXECUTE 直接開玩，手機、電腦都能玩。</p>
 
     <div class="cards">
       <article class="card fish">
@@ -333,6 +335,20 @@
           <p class="en mono">Survivor Hero</p>
           <p class="desc">在魔法森林中走位閃避，自動武器迎戰一波波怪物。升級選技能，撐過 5 分鐘挑戰 Boss。</p>
           <a class="exec" href="https://luciffar.github.io/sur/" target="_blank" rel="noopener">EXECUTE <span class="play">▶ 立即遊玩</span></a>
+        </div>
+      </article>
+
+      <article class="card mahjong">
+        <div class="cover">
+          <canvas data-cover="mahjong" aria-label="星盤立直麻將示意圖：Q版女孩與麻將牌，宣告立直" role="img"></canvas>
+          <span class="badge mono">● ONLINE</span>
+        </div>
+        <div class="card-body">
+          <h3>星盤立直麻將</h3>
+          <p class="genre">情緒價值給滿日系13張麻將</p>
+          <p class="en mono">Riichi Mahjong</p>
+          <p class="desc">主推登場！雙人日本立直麻將，對上 Q 版女孩星野小莓。超低難度、起手就好牌，寶牌在手容易胡大牌；宣告立直後遊戲三倍加速，一局爽快不拖戲，情緒價值直接給滿。</p>
+          <a class="exec" href="https://luciffar.github.io/game/mahjong_v5.html" target="_blank" rel="noopener">EXECUTE <span class="play">▶ 立即遊玩</span></a>
         </div>
       </article>
 
@@ -539,7 +555,7 @@
       <h2>📜 關於本站</h2>
       <p class="en mono">About LuciffarPlay</p>
       <p><strong>路西法遊戲廳 LuciffarPlay</strong> 是自製小遊戲大廳，所有遊戲免費線上玩、免下載，手機和電腦打開就能玩。</p>
-      <p>目前收錄十六款：《捕魚機》、《倖存者小英雄》、《守城小英雄》、《水果合成大作戰》、《星芒打磚塊》、《寶石星盤》、《星盤彈珠台》、《小英雄自動戰棋》、《星盤魔法商店》、《花園守衛戰》、《星盤迷宮塔防》、《星芒節奏》、《星盤2048》、《星蛇大作戰》、《星芒彈幕》、《星盤爬塔》。新遊戲會陸續加入，敬請期待。</p>
+      <p>目前收錄十七款：《星盤立直麻將》、《捕魚機》、《倖存者小英雄》、《守城小英雄》、《水果合成大作戰》、《星芒打磚塊》、《寶石星盤》、《星盤彈珠台》、《小英雄自動戰棋》、《星盤魔法商店》、《花園守衛戰》、《星盤迷宮塔防》、《星芒節奏》、《星盤2048》、《星蛇大作戰》、《星芒彈幕》、《星盤爬塔》。新遊戲會陸續加入，敬請期待。</p>
     </div>
   </section>
 
@@ -548,7 +564,7 @@
     <div class="about-panel">
       <h2>常見搜尋</h2>
       <p>很多人會搜尋「路西法遊戲」、「路西法遊戲聽」、「路西法遊戲廳」，都是同一個網站。</p>
-      <p>這裡是路西法遊戲廳 LuciffarPlay，免費線上小遊戲大廳，免下載就能玩捕魚機、倖存者小英雄、守城小英雄等 16 款小遊戲。</p>
+      <p>這裡是路西法遊戲廳 LuciffarPlay，免費線上小遊戲大廳，免下載就能玩星盤立直麻將、捕魚機、倖存者小英雄、守城小英雄等 17 款小遊戲。</p>
     </div>
   </section>
 
@@ -1615,7 +1631,160 @@
     });
   }
 
-  var painters = {fish:drawFish, survivor:drawSurvivor, castle:drawCastle, fruit:drawFruit, brick:drawBrick, gem:drawGem, pinball:drawPinball, chess:drawChess, magic:drawMagic, garden:drawGarden, labyrinth:drawLabyrinth, rhythm:drawRhythm, g2048:draw2048, snake:drawSnake, barrage:drawBarrage, tower:drawTower};
+
+  function drawMahjong(ctx,W,H,t){
+    bgGrad(ctx,W,H,"#0b1230","#05070f");
+    /* stars */
+    ctx.fillStyle="#ffe9b0";
+    for(var s=0;s<26;s++){
+      ctx.globalAlpha=.25+.7*Math.abs(Math.sin(t*.0016+s*1.8));
+      ctx.beginPath();ctx.arc(((s*53)%100)/100*W,((s*29)%80)/100*H,1.6,0,6.29);ctx.fill();
+    }
+    ctx.globalAlpha=1;
+    /* rotating star-disc rings */
+    var cx=W*.66,cy=H*.46,R=H*.46;
+    var rings=[{r:1,dash:[2,7],sp:.00005,col:"rgba(240,192,64,.65)"},
+               {r:.84,dash:[40,16],sp:-.00008,col:"rgba(62,198,255,.55)"},
+               {r:.68,dash:[3,9],sp:.00011,col:"rgba(240,192,64,.45)"}];
+    for(var q=0;q<rings.length;q++){
+      ctx.save();ctx.translate(cx,cy);ctx.rotate(t*rings[q].sp);
+      ctx.strokeStyle=rings[q].col;ctx.lineWidth=1.8;ctx.setLineDash(rings[q].dash);
+      ctx.beginPath();ctx.arc(0,0,R*rings[q].r,0,6.29);ctx.stroke();ctx.restore();
+    }
+    ctx.setLineDash([]);
+    /* table */
+    ctx.fillStyle="#0d2b3a";
+    ctx.beginPath();ctx.ellipse(W*.5,H*1.02,W*.58,H*.34,0,Math.PI,0);ctx.fill();
+    ctx.strokeStyle="rgba(240,192,64,.7)";ctx.lineWidth=2.4;
+    ctx.beginPath();ctx.ellipse(W*.5,H*1.02,W*.58,H*.34,0,Math.PI,0);ctx.stroke();
+
+    function tile(x,y,w,h,sym,col,tilt){
+      ctx.save();ctx.translate(x,y);ctx.rotate(tilt||0);
+      ctx.fillStyle="rgba(0,0,0,.45)";
+      ctx.beginPath();
+      if(ctx.roundRect)ctx.roundRect(-w/2+3,-h/2+5,w,h,7);else ctx.rect(-w/2+3,-h/2+5,w,h);
+      ctx.fill();
+      ctx.fillStyle="#2e9e6b"; /* tile side */
+      ctx.beginPath();
+      if(ctx.roundRect)ctx.roundRect(-w/2,-h/2+5,w,h,7);else ctx.rect(-w/2,-h/2+5,w,h);
+      ctx.fill();
+      var g=ctx.createLinearGradient(0,-h/2,0,h/2);
+      g.addColorStop(0,"#fffdf4");g.addColorStop(1,"#efe6cf");
+      ctx.fillStyle=g;
+      ctx.beginPath();
+      if(ctx.roundRect)ctx.roundRect(-w/2,-h/2,w,h,7);else ctx.rect(-w/2,-h/2,w,h);
+      ctx.fill();
+      ctx.strokeStyle="#c9b98a";ctx.lineWidth=1.4;ctx.stroke();
+      ctx.fillStyle=col;
+      ctx.font="900 "+Math.round(h*.52)+"px 'Noto Sans TC',sans-serif";
+      ctx.textAlign="center";ctx.textBaseline="middle";
+      ctx.fillText(sym,0,2);
+      ctx.restore();
+    }
+    /* hand of tiles, left */
+    var tiles=[{s:"東",c:"#1d4e89"},{s:"中",c:"#d63d4e"},{s:"發",c:"#1e8a4c"},{s:"九",c:"#1d4e89"}];
+    var tw=W*.135,th=H*.42;
+    for(var i=0;i<tiles.length;i++){
+      var bob=Math.sin(t*.004+i*1.1)*3;
+      tile(W*(.11+i*.145),H*.72+bob,tw,th,tiles[i].s,tiles[i].c,(i-1.5)*.05);
+    }
+    /* winning tile popped up with glow */
+    var popY=H*.34+Math.sin(t*.005)*4;
+    var pg=ctx.createRadialGradient(W*.30,popY,2,W*.30,popY,H*.30);
+    pg.addColorStop(0,"rgba(255,216,115,.85)");pg.addColorStop(1,"rgba(255,216,115,0)");
+    ctx.fillStyle=pg;ctx.beginPath();ctx.arc(W*.30,popY,H*.30,0,6.29);ctx.fill();
+    tile(W*.30,popY,W*.15,H*.46,"萬","#d63d4e",-.08);
+    /* riichi stick */
+    ctx.save();ctx.translate(W*.30,H*.90);ctx.rotate(-.06);
+    ctx.fillStyle="#f4f4f0";
+    ctx.beginPath();
+    if(ctx.roundRect)ctx.roundRect(-W*.13,-4,W*.26,8,4);else ctx.rect(-W*.13,-4,W*.26,8);
+    ctx.fill();
+    ctx.fillStyle="#d63d4e";ctx.beginPath();ctx.arc(0,0,3.4,0,6.29);ctx.fill();
+    ctx.restore();
+
+    /* Q-version girl, right */
+    var gx=W*.74,gy=H*.52+Math.sin(t*.0035)*3,gr=H*.30;
+    /* twin tails */
+    ctx.fillStyle="#ff8ac2";
+    ctx.beginPath();ctx.ellipse(gx-gr*1.02,gy+gr*.28,gr*.40,gr*.78,.35,0,6.29);ctx.fill();
+    ctx.beginPath();ctx.ellipse(gx+gr*1.02,gy+gr*.28,gr*.40,gr*.78,-.35,0,6.29);ctx.fill();
+    /* body / outfit */
+    ctx.fillStyle="#2b3a8f";
+    ctx.beginPath();
+    ctx.moveTo(gx-gr*.72,H);ctx.quadraticCurveTo(gx,gy+gr*.55,gx+gr*.72,H);
+    ctx.closePath();ctx.fill();
+    ctx.fillStyle="#fff";
+    ctx.beginPath();
+    ctx.moveTo(gx-gr*.30,gy+gr*.78);ctx.lineTo(gx,gy+gr*1.12);ctx.lineTo(gx+gr*.30,gy+gr*.78);
+    ctx.lineTo(gx+gr*.16,gy+gr*.66);ctx.lineTo(gx-gr*.16,gy+gr*.66);ctx.closePath();ctx.fill();
+    ctx.fillStyle="#d63d4e";
+    ctx.beginPath();ctx.arc(gx,gy+gr*.92,gr*.13,0,6.29);ctx.fill();
+    /* face */
+    ctx.fillStyle="#ffe3c8";
+    ctx.beginPath();ctx.arc(gx,gy,gr*.82,0,6.29);ctx.fill();
+    /* hair top + bangs */
+    ctx.fillStyle="#ff8ac2";
+    ctx.beginPath();ctx.arc(gx,gy-gr*.10,gr*.88,Math.PI*1.02,Math.PI*1.98);ctx.fill();
+    ctx.beginPath();
+    ctx.moveTo(gx-gr*.88,gy-gr*.05);
+    ctx.quadraticCurveTo(gx-gr*.45,gy-gr*.55,gx-gr*.22,gy-gr*.10);
+    ctx.quadraticCurveTo(gx,gy-gr*.58,gx+gr*.22,gy-gr*.10);
+    ctx.quadraticCurveTo(gx+gr*.45,gy-gr*.55,gx+gr*.88,gy-gr*.05);
+    ctx.quadraticCurveTo(gx,gy-gr*1.25,gx-gr*.88,gy-gr*.05);
+    ctx.closePath();ctx.fill();
+    /* star hairpins */
+    ctx.fillStyle="#ffd873";
+    [[-0.62,-0.62],[0.62,-0.62]].forEach(function(o){
+      var sx=gx+o[0]*gr,sy=gy+o[1]*gr,sr=gr*.17;
+      ctx.beginPath();
+      for(var k=0;k<8;k++){
+        var a=k/8*6.283-Math.PI/2,rr=k%2?sr*.42:sr;
+        var px=sx+Math.cos(a)*rr,py=sy+Math.sin(a)*rr;
+        k===0?ctx.moveTo(px,py):ctx.lineTo(px,py);
+      }
+      ctx.closePath();ctx.fill();
+    });
+    /* eyes */
+    ctx.fillStyle="#33222e";
+    ctx.beginPath();ctx.ellipse(gx-gr*.32,gy+gr*.10,gr*.11,gr*.17,0,0,6.29);ctx.fill();
+    ctx.beginPath();ctx.ellipse(gx+gr*.32,gy+gr*.10,gr*.11,gr*.17,0,0,6.29);ctx.fill();
+    ctx.fillStyle="#fff";
+    ctx.beginPath();ctx.arc(gx-gr*.28,gy+gr*.03,gr*.045,0,6.29);ctx.fill();
+    ctx.beginPath();ctx.arc(gx+gr*.36,gy+gr*.03,gr*.045,0,6.29);ctx.fill();
+    /* blush + mouth */
+    ctx.fillStyle="rgba(255,120,160,.55)";
+    ctx.beginPath();ctx.ellipse(gx-gr*.55,gy+gr*.34,gr*.17,gr*.09,0,0,6.29);ctx.fill();
+    ctx.beginPath();ctx.ellipse(gx+gr*.55,gy+gr*.34,gr*.17,gr*.09,0,0,6.29);ctx.fill();
+    ctx.strokeStyle="#b04a5e";ctx.lineWidth=2.4;ctx.lineCap="round";
+    ctx.beginPath();ctx.arc(gx,gy+gr*.30,gr*.16,.25*Math.PI,.75*Math.PI);ctx.stroke();
+    /* arm holding a tile */
+    tile(gx-gr*.95,gy+gr*.95,W*.10,H*.30,"白","#3ec6ff",.18);
+
+    /* riichi speech bubble */
+    var bx2=W*.60,by2=H*.15+Math.sin(t*.004)*3;
+    ctx.fillStyle="#ffd873";
+    ctx.beginPath();
+    if(ctx.roundRect)ctx.roundRect(bx2-W*.115,by2-H*.105,W*.23,H*.21,12);else ctx.rect(bx2-W*.115,by2-H*.105,W*.23,H*.21);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.moveTo(bx2+W*.03,by2+H*.10);ctx.lineTo(bx2+W*.10,by2+H*.20);ctx.lineTo(bx2+W*.10,by2+H*.08);
+    ctx.closePath();ctx.fill();
+    ctx.fillStyle="#7a1f2b";
+    ctx.font="900 "+Math.round(H*.13)+"px 'Noto Sans TC',sans-serif";
+    ctx.textAlign="center";ctx.textBaseline="middle";
+    ctx.fillText("立直!",bx2,by2+1);
+    /* x3 speed badge */
+    var sx3=W*.13,sy3=H*.16;
+    ctx.fillStyle="#d63d4e";
+    ctx.beginPath();ctx.arc(sx3,sy3,H*.115,0,6.29);ctx.fill();
+    ctx.strokeStyle="#ffd873";ctx.lineWidth=2.4;ctx.stroke();
+    ctx.fillStyle="#fff";
+    ctx.font="900 "+Math.round(H*.13)+"px 'Share Tech Mono',monospace";
+    ctx.fillText("×3",sx3,sy3+1);
+  }
+
+  var painters = {mahjong:drawMahjong, fish:drawFish, survivor:drawSurvivor, castle:drawCastle, fruit:drawFruit, brick:drawBrick, gem:drawGem, pinball:drawPinball, chess:drawChess, magic:drawMagic, garden:drawGarden, labyrinth:drawLabyrinth, rhythm:drawRhythm, g2048:draw2048, snake:drawSnake, barrage:drawBarrage, tower:drawTower};
   var covers = Array.prototype.slice.call(document.querySelectorAll("[data-cover]"));
   var visible = new Set();
   if ("IntersectionObserver" in window){
