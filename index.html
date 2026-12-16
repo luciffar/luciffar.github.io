@@ -216,6 +216,29 @@
   .card.miko .exec:hover{background:#ff8a8a}
   .card.mahjong .exec:hover{background:#ff8ac2}
 
+  /* ---------- recent updates (collapsible) ---------- */
+  .updates{padding:44px 0 0}
+  .updates + .about{padding-top:36px}
+  .updates-panel{background:var(--panel);border:1px solid var(--line);border-left:5px solid var(--gold)}
+  .updates-panel summary{
+    cursor:pointer;list-style:none;min-height:44px;
+    display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px;
+    padding:18px 24px;
+  }
+  .updates-panel summary::-webkit-details-marker{display:none}
+  .updates-panel summary:focus-visible{outline:2px solid var(--cyan);outline-offset:-2px}
+  .updates-title{margin:0;font-size:clamp(20px,3vw,26px);font-weight:900;letter-spacing:.03em}
+  .updates-latest{color:var(--muted);font-size:14px}
+  .updates-arrow{margin-left:auto;color:var(--gold);font-size:20px;line-height:1;transition:transform .2s ease}
+  .updates-panel[open] .updates-arrow{transform:rotate(180deg)}
+  .updates-body{padding:2px 24px 22px;border-top:1px solid var(--line)}
+  .update-date{margin:18px 0 6px;color:var(--cyan);font-size:15px;letter-spacing:.08em}
+  .updates-body ul{margin:0;padding-left:1.25em;color:#cfd3cb;line-height:1.9;font-size:15px}
+  .updates-body li{margin:2px 0}
+  .updates-body a{color:var(--gold);font-weight:700;text-decoration:none}
+  .updates-body a:hover{text-decoration:underline}
+  .updates-top{display:inline-block;margin-top:16px;font-size:14px}
+
   /* ---------- about / footer ---------- */
   .about{padding:56px 0 64px}
   .faq{padding-top:0}
@@ -247,7 +270,10 @@
     .brand .zh{font-size:17px}
     .brand .en{font-size:12px}
     nav{margin-left:0;width:100%;justify-content:space-between}
-    nav a{padding:10px 8px;font-size:14px}
+    nav a{padding:10px 6px;font-size:14px}
+    nav .nav-ico{display:none}
+    .updates-panel summary{padding:16px 18px}
+    .updates-body{padding:2px 18px 20px}
     main{padding:0 14px}
     .cards{grid-template-columns:1fr}
     .cover{aspect-ratio:16/8}
@@ -278,9 +304,10 @@
       </span>
     </a>
     <nav aria-label="主導覽">
-      <a href="#top" data-spy="top" class="active">🛸 遊戲大廳</a>
-      <a href="#games" data-spy="games">🎮 遊戲庫</a>
-      <a href="#about" data-spy="about">📜 關於本站</a>
+      <a href="#top" data-spy="top" class="active"><span class="nav-ico" aria-hidden="true">🛸</span>遊戲大廳</a>
+      <a href="#games" data-spy="games"><span class="nav-ico" aria-hidden="true">🎮</span>遊戲庫</a>
+      <a href="#updates" data-spy="updates" id="updatesNavLink"><span class="nav-ico" aria-hidden="true">📢</span>最近更新</a>
+      <a href="#about" data-spy="about"><span class="nav-ico" aria-hidden="true">📜</span>關於本站</a>
     </nav>
   </div>
 </header>
@@ -294,7 +321,7 @@
         <p class="sys mono">&gt; DAWNSTAR ARCADE // SYSTEM ONLINE</p>
         <h1>路西法遊戲廳<span class="en-title mono">LuciffarPlay: Dawnstar Arcade</span></h1>
         <p class="red">自製小遊戲大廳：免費線上玩，免下載</p>
-        <p class="ver mono">SYSTEM VERSION: 1.5.6 &nbsp;|&nbsp; 18 GAMES ONLINE</p>
+        <p class="ver mono">SYSTEM VERSION: 1.5.7 &nbsp;|&nbsp; 18 GAMES ONLINE</p>
         <div class="hero-actions">
           <a class="btn btn-white" href="#games">▶ 開始遊玩</a>
           <a class="btn btn-ghost" href="#about">關於本站</a>
@@ -573,6 +600,33 @@
         </div>
       </article>
     </div>
+  </section>
+
+  <!-- ===== 最近更新（可收折） ===== -->
+  <section class="updates" id="updates" aria-label="最近更新">
+    <details class="updates-panel" id="updatesDetails">
+      <summary>
+        <h2 class="updates-title">📢 最近更新</h2>
+        <span class="updates-latest">最新：2026-12-17《星盤立直麻將》v16</span>
+        <span class="updates-arrow" aria-hidden="true">▾</span>
+      </summary>
+      <div class="updates-body">
+        <p class="update-date mono">2026-12-17</p>
+        <ul>
+          <li><a href="https://luciffar.github.io/game/mahjong.html" target="_blank" rel="noopener">《星盤立直麻將》v16</a>：開始畫面與結算按鈕重排、每日任務提高至 1,000 星塵幣、商店可卸除裝備或全部恢復預設、說明文字變亮並可選五種顏色。</li>
+        </ul>
+        <p class="update-date mono">2026-12-16</p>
+        <ul>
+          <li><a href="https://luciffar.github.io/game/gemstone.html" target="_blank" rel="noopener">《寶石星盤》v8</a>：難度改為四種，加入連鎖加時、提示與星級結算；新增商城、成就、寶石圖鑑、每日任務與存檔碼；裝備可卸除，新增 BGM《路西法勝利戰歌》。</li>
+          <li>首頁整理：《寶石星盤》移至第 4 格、《花園守衛戰》移至第 5 格，18 張卡片外框統一。</li>
+        </ul>
+        <p class="update-date mono">2026-12-15</p>
+        <ul>
+          <li><a href="https://luciffar.github.io/game/miko.html" target="_blank" rel="noopener">《星夜巫女》</a>上線，遊戲廳擴充至 18 款；<a href="https://luciffar.github.io/game/mahjong.html" target="_blank" rel="noopener">《星盤立直麻將》</a>移至首頁第一格。</li>
+        </ul>
+        <a class="updates-top" href="#top">↑ 回到頂部</a>
+      </div>
+    </details>
   </section>
 
   <!-- ===== 關於本站 ===== -->
@@ -2069,7 +2123,7 @@
         if (en.isIntersecting) setActive(en.target.id === "lobby" ? "top" : (en.target.id || "top"));
       });
     }, {rootMargin:"-35% 0px -55% 0px"});
-    ["games","about"].forEach(function(id){
+    ["games","updates","about"].forEach(function(id){
       var el = document.getElementById(id);
       if (el) spy.observe(el);
     });
@@ -2082,6 +2136,16 @@
   window.addEventListener("scroll", function(){
     if (window.scrollY < 240) setActive("top");
   }, {passive:true});
+
+  /* ================= recent updates: nav link auto-expands ================= */
+  var updatesLink = document.getElementById("updatesNavLink");
+  var updatesDetails = document.getElementById("updatesDetails");
+  if (updatesLink && updatesDetails){
+    updatesLink.addEventListener("click", function(){ updatesDetails.open = true; });
+  }
+  if (window.location.hash === "#updates" && updatesDetails){
+    updatesDetails.open = true;
+  }
 })();
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "b78ad6f5d2964ea395559364d6f6c742"}'></script><!-- End Cloudflare Web Analytics -->
