@@ -235,6 +235,7 @@
   .update-date{margin:18px 0 6px;color:var(--cyan);font-size:15px;letter-spacing:.08em}
   .updates-body ul{margin:0;padding-left:1.25em;color:#cfd3cb;line-height:1.9;font-size:15px}
   .updates-body li{margin:2px 0}
+  .updates-body p{color:#cfd3cb;line-height:1.9;font-size:15px;margin:14px 0 0}
   .updates-body a{color:var(--gold);font-weight:700;text-decoration:none}
   .updates-body a:hover{text-decoration:underline}
   .updates-top{display:inline-block;margin-top:16px;font-size:14px}
@@ -307,6 +308,7 @@
       <a href="#top" data-spy="top" class="active"><span class="nav-ico" aria-hidden="true">🛸</span>遊戲大廳</a>
       <a href="#games" data-spy="games"><span class="nav-ico" aria-hidden="true">🎮</span>遊戲庫</a>
       <a href="#updates" data-spy="updates" id="updatesNavLink"><span class="nav-ico" aria-hidden="true">📢</span>最近更新</a>
+      <a href="#aiRobot" data-spy="aiRobot" id="aiRobotNavLink"><span class="nav-ico" aria-hidden="true">🤖</span>AI機器人</a>
       <a href="#about" data-spy="about"><span class="nav-ico" aria-hidden="true">📜</span>關於本站</a>
     </nav>
   </div>
@@ -321,7 +323,7 @@
         <p class="sys mono">&gt; DAWNSTAR ARCADE // SYSTEM ONLINE</p>
         <h1>路西法遊戲廳<span class="en-title mono">LuciffarPlay: Dawnstar Arcade</span></h1>
         <p class="red">自製小遊戲大廳：免費線上玩，免下載</p>
-        <p class="ver mono">SYSTEM VERSION: 1.5.8 &nbsp;|&nbsp; 18 GAMES ONLINE</p>
+        <p class="ver mono">SYSTEM VERSION: 1.6.1 &nbsp;|&nbsp; 18 GAMES ONLINE</p>
         <div class="hero-actions">
           <a class="btn btn-white" href="#games">▶ 開始遊玩</a>
           <a class="btn btn-ghost" href="#about">關於本站</a>
@@ -371,7 +373,7 @@
           <h3>捕魚機</h3>
           <p class="genre">街機射擊</p>
           <p class="en mono">Fishing Arcade</p>
-          <p class="desc">瞄準魚群開砲，累積金幣與擊殺數。自動連發火力全開，大魚別讓牠跑了。</p>
+          <p class="desc">打魚賺金幣、鯨魚 Boss 觸發拉霸；商城換砲台子彈與夥伴，存檔碼不怕進度不見。</p>
           <a class="exec" href="https://luciffar.github.io/fish/" target="_blank" rel="noopener">EXECUTE <span class="play">▶ 立即遊玩</span></a>
         </div>
       </article>
@@ -385,7 +387,7 @@
           <h3>倖存者小英雄</h3>
           <p class="genre">動作生存</p>
           <p class="en mono">Survivor Hero</p>
-          <p class="desc">在魔法森林中走位閃避，自動武器迎戰一波波怪物。升級選技能，撐過 5 分鐘挑戰 Boss。</p>
+          <p class="desc">六張地圖、六種武器，五分鐘生存挑戰升級打 Boss；賺星塵幣逛商城，永久強化與夥伴陪你打。</p>
           <a class="exec" href="https://luciffar.github.io/sur/" target="_blank" rel="noopener">EXECUTE <span class="play">▶ 立即遊玩</span></a>
         </div>
       </article>
@@ -607,12 +609,19 @@
     <details class="updates-panel" id="updatesDetails">
       <summary>
         <h2 class="updates-title">📢 最近更新</h2>
-        <span class="updates-latest">最新：2026-12-17《花園守衛戰》v8</span>
+        <span class="updates-latest">最新：2026-12-18《倖存者小英雄》v22</span>
         <span class="updates-arrow" aria-hidden="true">▾</span>
       </summary>
       <div class="updates-body">
+        <p class="update-date mono">2026-12-18</p>
+        <ul>
+          <li><a href="https://luciffar.github.io/sur/" target="_blank" rel="noopener">《倖存者小英雄》v22</a>：AI測試機器人連打數十場調平衡，武器精簡為六種（飛彈／環射星彈／閃電鏈／毒液炸彈／星芒箭雨／回旋星刃），最難地圖星盤祭壇通關率由 50% 提升至 100%（機器人實測），血線依然緊張；空白鍵改衝刺、P/Q/Esc 暫停。</li>
+        </ul>
         <p class="update-date mono">2026-12-17</p>
         <ul>
+          <li><a href="https://luciffar.github.io/sur/" target="_blank" rel="noopener">《倖存者小英雄》v4 大更新</a>：地圖擴充至六張——星夜雪原、熔岩裂谷、深海遺跡、亡靈墓園、星盤祭壇登場，每張新怪與 Boss 各不同，通關解鎖下一張；新武器冰霜新星、毒液炸彈、星芒箭雨加入，武器共六種；新增商城與永久強化、每日任務 1,000 星塵幣、成就、存檔碼／.json，空白鍵暫停、回標題二次確認。</li>
+          <li><a href="https://luciffar.github.io/fish/" target="_blank" rel="noopener">《捕魚機》v94</a>：新增商城——青銅／白銀／黃金砲台、冰藍／紫電／彩虹子彈、泡泡、邊框與夥伴小莓一行人；新增存檔系統（存檔碼／.json）與空白鍵暫停，鯨魚 Boss 與拉霸照常。</li>
+          <li><a href="https://luciffar.github.io/game/gemstone.html" target="_blank" rel="noopener">《寶石星盤》v9</a>：每日任務提高至 1,000 星塵幣。</li>
           <li><a href="https://luciffar.github.io/game/gardan.html" target="_blank" rel="noopener">《花園守衛戰》v8</a>：6 關全開，滑板、星跳、鐵門、冰甲殭屍與 Boss 鐵鍋大王登場；8 種植物（寒星砲、星塔盾、星爆砲、星焰砲、雙星砲）逐關解鎖，新增商城與永久強化、每日任務 1,000 星塵幣、成就、存檔碼／.json，一屏版面加左手快捷鍵。</li>
           <li><a href="https://luciffar.github.io/game/mahjong.html" target="_blank" rel="noopener">《星盤立直麻將》v16</a>：開始畫面與結算按鈕重排、每日任務提高至 1,000 星塵幣、商店可卸除裝備或全部恢復預設、說明文字變亮並可選五種顏色。</li>
         </ul>
@@ -626,6 +635,22 @@
           <li><a href="https://luciffar.github.io/game/miko.html" target="_blank" rel="noopener">《星夜巫女》</a>上線，遊戲廳擴充至 18 款；<a href="https://luciffar.github.io/game/mahjong.html" target="_blank" rel="noopener">《星盤立直麻將》</a>移至首頁第一格。</li>
         </ul>
         <a class="updates-top" href="#top">↑ 回到頂部</a>
+      </div>
+    </details>
+  </section>
+
+  <!-- ===== AI測試機器人（可收折） ===== -->
+  <section class="updates" id="aiRobot" aria-label="AI測試機器人">
+    <details class="updates-panel" id="aiRobotDetails">
+      <summary>
+        <h2 class="updates-title">🤖 AI測試機器人：一晚上開發完成，24小時自動打遊戲</h2>
+        <span class="updates-arrow" aria-hidden="true">▾</span>
+      </summary>
+      <div class="updates-body">
+        <p>路西法遊戲廳正在導入 AI 自動測試。我們在 Muse 輔助下，僅僅用一個晚上，就完成了自動打遊戲機器人的開發、六張地圖測試與技能平衡測試。</p>
+        <p>機器人用八倍速模式實際操控瀏覽器遊玩數十場——不是 AI 推理猜數值，是真的一場一場打完，產出通關率、最低血量、每個技能的輸出報告。它還故意加入真人的反應延遲和貪吃毛病，打起來像真人，不像外掛。</p>
+        <p>首款導入的是<a href="https://luciffar.github.io/sur/" target="_blank" rel="noopener">《倖存者小英雄》</a>：太難的地圖、沒用的技能，都是被機器人數據抓出來修掉的，最難地圖的通關率從 50% 調到 100%，但血線依然緊張。</p>
+        <p>數據是冷的，調教是熱的——這是真實手作の溫度，調出來的遊戲平衡度。之後會陸續擴展到其他遊戲。</p>
       </div>
     </details>
   </section>
@@ -2124,7 +2149,7 @@
         if (en.isIntersecting) setActive(en.target.id === "lobby" ? "top" : (en.target.id || "top"));
       });
     }, {rootMargin:"-35% 0px -55% 0px"});
-    ["games","updates","about"].forEach(function(id){
+    ["games","updates","aiRobot","about"].forEach(function(id){
       var el = document.getElementById(id);
       if (el) spy.observe(el);
     });
@@ -2146,6 +2171,14 @@
   }
   if (window.location.hash === "#updates" && updatesDetails){
     updatesDetails.open = true;
+  }
+  var aiRobotLink = document.getElementById("aiRobotNavLink");
+  var aiRobotDetails = document.getElementById("aiRobotDetails");
+  if (aiRobotLink && aiRobotDetails){
+    aiRobotLink.addEventListener("click", function(){ aiRobotDetails.open = true; });
+  }
+  if (window.location.hash === "#aiRobot" && aiRobotDetails){
+    aiRobotDetails.open = true;
   }
 })();
 </script>
