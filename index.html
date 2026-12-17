@@ -239,6 +239,9 @@
   .updates-body a{color:var(--gold);font-weight:700;text-decoration:none}
   .updates-body a:hover{text-decoration:underline}
   .updates-top{display:inline-block;margin-top:16px;font-size:14px}
+  .report-title{margin:22px 0 0;color:var(--gold);font-size:16px;line-height:1.7}
+  .report-summary{color:#cfd3cb;line-height:1.9;font-size:15px;margin:8px 0 0}
+  .report-box{margin:12px 0 0;padding:14px 16px;max-height:320px;overflow:auto;background:rgba(0,0,0,.45);border:1px solid var(--line);border-radius:10px;color:#bfe3ff;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;line-height:1.75;white-space:pre-wrap;word-break:break-word;box-sizing:border-box;max-width:100%}
 
   /* ---------- about / footer ---------- */
   .about{padding:56px 0 64px}
@@ -323,7 +326,7 @@
         <p class="sys mono">&gt; DAWNSTAR ARCADE // SYSTEM ONLINE</p>
         <h1>路西法遊戲廳<span class="en-title mono">LuciffarPlay: Dawnstar Arcade</span></h1>
         <p class="red">自製小遊戲大廳：免費線上玩，免下載</p>
-        <p class="ver mono">SYSTEM VERSION: 1.6.1 &nbsp;|&nbsp; 18 GAMES ONLINE</p>
+        <p class="ver mono">SYSTEM VERSION: 1.6.5 &nbsp;|&nbsp; 18 GAMES ONLINE</p>
         <div class="hero-actions">
           <a class="btn btn-white" href="#games">▶ 開始遊玩</a>
           <a class="btn btn-ghost" href="#about">關於本站</a>
@@ -651,6 +654,27 @@
         <p>機器人用八倍速模式實際操控瀏覽器遊玩數十場——不是 AI 推理猜數值，是真的一場一場打完，產出通關率、最低血量、每個技能的輸出報告。它還故意加入真人的反應延遲和貪吃毛病，打起來像真人，不像外掛。</p>
         <p>首款導入的是<a href="https://luciffar.github.io/sur/" target="_blank" rel="noopener">《倖存者小英雄》</a>：太難的地圖、沒用的技能，都是被機器人數據抓出來修掉的，最難地圖的通關率從 50% 調到 100%，但血線依然緊張。</p>
         <p>數據是冷的，調教是熱的——這是真實手作の溫度，調出來的遊戲平衡度。之後會陸續擴展到其他遊戲。</p>
+        <h3 class="report-title">📊 實測報告範例（《倖存者小英雄》地圖6 連跑5場，節錄第5場）</h3>
+        <p class="report-summary">彙總 地圖6 星盤祭壇：通關率 5/5（100%），平均最低血量 46/142（32%），主要受傷來源虛空眼平均191、Boss平均29。</p>
+        <pre class="report-box">v22 地圖6 星盤祭壇 第5/5次 出怪x3.2 上限30 模式:人性模式 貪吃3次 結果:通關 時間5:13 擊破1060 等級28
+每分鐘場上怪數: 0分11.8 1分13 2分23.7 3分26.7 4分28.7 5分12.7
+最低血量: 69/150
+配裝: 飛彈Lv5 閃電鏈Lv5 毒液炸彈Lv2 星芒箭雨Lv5 回旋星刃Lv2 / 被動 魔力x4 疾風x3 生命x1 磁力x1
+受傷來源: 虛空眼165 彗星怪37 Boss16 彗星尾跡3
+每分鐘血量: 0分116 1分121 2分108 3分98 4分91 5分83
+技能輸出:
+飛彈 Lv1:768(21/秒) Lv2:101(15/秒) Lv3:425(18/秒) Lv4:983(80/秒) Lv5:45502(194/秒) 總傷47779(47%)
+閃電鏈 Lv1:369(22/秒) Lv2:111(17/秒) Lv3:1337(20/秒) Lv4:613(45/秒) Lv5:20182(100/秒) 總傷22612(22%)
+星芒箭雨 Lv1:2513(18/秒) Lv2:469(51/秒) Lv3:2279(75/秒) Lv4:1470(131/秒) Lv5:15873(143/秒) 總傷22604(22%)
+毒液炸彈 Lv1:5729(21/秒) Lv2:1386(67/秒) 總傷7115(7%)
+回旋星刃 Lv1:499(9/秒) Lv2:605(18/秒) 總傷1104(1%)
+
+彙總（只計已完成場次）:
+彙總 地圖6 星盤祭壇: 通關率 5/5 (100%) 平均最低血量 46/142 (32%) 主要受傷來源 虛空眼平均191 Boss平均29</pre>
+        <h3 class="report-title">🔍 機器人抓到的問題</h3>
+        <p><strong>問：報告裡每分鐘場上怪數，5 分鐘為什麼比較少（28.7 → 12.7）？</strong></p>
+        <p>答：5:00 Boss 出現後一般出怪停止，只剩每 6 秒補 2 隻小怪，舊怪被清掉後場上就空了。這也解釋了玩家回報「Boss 沒存在感、遠遠繞就好」——五場實測 Boss 平均只造成 29 點傷害，真正壓力來自小怪虛空眼（平均 191）。</p>
+        <p>改版預告：下一階段將用機器人驗證改強 Boss 本體，並削弱真 Boss 虛空眼 😂——把壓力從小怪轉回 Boss 身上，讓 Boss 有 Boss 的樣子。再連跑數十場確認通關率不崩。站長雖然不是專業遊戲設計師，也非遊戲測試專員，依然能透過 AI 機器人精準抓出問題根結。這就是我們的工作方式：機器人找出核心問題，數據驗證改善，不是憑感覺改版。</p>
       </div>
     </details>
   </section>
