@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:,">
-<title>路西法家族網站列表 v3</title>
+<title>路西法家族網站列表 v4</title>
 <style>
   *{box-sizing:border-box}
   html{-webkit-text-size-adjust:100%}
@@ -132,10 +132,10 @@
     <h1>路西法<span class="gold">家族</span>網站列表</h1>
     <p class="sub">Luciffar Family — 點任一項直接開啟</p>
     <div class="meta">
-      <span class="pill">版號 v3</span>
+      <span class="pill">版號 v4</span>
       <span class="pill blue">家族五站＋2 英文版</span>
       <span class="pill blue">遊戲廳 18 款</span>
-      <span class="pill blue">海外平台 2 個</span>
+      <span class="pill blue">海外平台 1 個</span>
     </div>
     <div class="actions">
       <button type="button" id="dl">⬇ 下載這份列表 HTML</button>
@@ -183,13 +183,12 @@
     <div class="sec-head"><h2 id="overseas">✦ 海外平台</h2><span>寶石星盤英文版 Gem Astrolabe</span></div>
     <div class="grid wide">
       <a class="card" href="https://luciffar.itch.io/gem-astrolabe" target="_blank" rel="noopener"><span class="no">1</span><span class="txt"><span class="name">itch.io — Gem Astrolabe</span><div class="url">https://luciffar.itch.io/gem-astrolabe</div></span><span class="go">↗</span></a>
-      <a class="card" href="https://gamejolt.com/games/gem-astrolabe/1131845" target="_blank" rel="noopener"><span class="no">2</span><span class="txt"><span class="name">Game Jolt — Gem Astrolabe</span><div class="url">https://gamejolt.com/games/gem-astrolabe/1131845</div></span><span class="go">↗</span></a>
     </div>
   </section>
 
   <footer>
-    <span class="gold">✦</span> <span class="line1">路西法家族網站列表 v3</span> <span class="gold">✦</span><br>
-    <span class="line2">共 27 條直連：家族 7 ＋ 遊戲 18 ＋ 海外 2</span>
+    <span class="gold">✦</span> <span class="line1">路西法家族網站列表 v4</span> <span class="gold">✦</span><br>
+    <span class="line2">共 26 條直連：家族 7 ＋ 遊戲 18 ＋ 海外 1</span>
   </footer>
 </main>
 <script>
@@ -198,7 +197,7 @@ document.getElementById('dl').addEventListener('click', function () {
   var blob = new Blob([html], { type: 'text/html;charset=utf-8' });
   var a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = 'luciffar_family_sites_v3.html';
+  a.download = 'luciffar_family_sites_v4.html';
   document.body.appendChild(a);
   a.click();
   a.remove();
