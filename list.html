@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>路西法家族網站列表 v3</title>
+<style>
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;min-height:100vh;color:#7dd3fc;
+    font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+    background:
+      radial-gradient(900px 520px at 85% -10%, rgba(37,99,235,.28), transparent 60%),
+      radial-gradient(700px 460px at -10% 22%, rgba(245,197,66,.12), transparent 55%),
+      linear-gradient(180deg,#04060f 0%,#070b1a 55%,#04060f 100%);
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  /* starfield */
+  .stars{position:fixed;inset:0;pointer-events:none;opacity:.85;
+    background-image:
+      radial-gradient(1.5px 1.5px at 12% 18%,#fff 50%,transparent 51%),
+      radial-gradient(1px 1px at 78% 9%,#bcd6ff 50%,transparent 51%),
+      radial-gradient(1.5px 1.5px at 34% 64%,#ffe9a8 50%,transparent 51%),
+      radial-gradient(1px 1px at 62% 38%,#fff 50%,transparent 51%),
+      radial-gradient(1px 1px at 92% 55%,#bcd6ff 50%,transparent 51%),
+      radial-gradient(1.5px 1.5px at 5% 82%,#fff 50%,transparent 51%),
+      radial-gradient(1px 1px at 48% 88%,#ffe9a8 50%,transparent 51%),
+      radial-gradient(1px 1px at 24% 40%,#fff 50%,transparent 51%),
+      radial-gradient(1px 1px at 70% 76%,#fff 50%,transparent 51%),
+      radial-gradient(1.5px 1.5px at 88% 30%,#ffe9a8 50%,transparent 51%);
+  }
+  main{position:relative;max-width:1060px;margin:0 auto;padding:28px 18px 56px}
+  header{text-align:center;padding:18px 0 8px}
+  .emblem{width:74px;height:74px;margin:0 auto 14px;border-radius:50%;
+    border:2px solid #f5c542;display:grid;place-items:center;
+    background:radial-gradient(circle at 50% 40%,#16306e,#060a1c 72%);
+    box-shadow:0 0 0 6px rgba(245,197,66,.08),0 0 34px rgba(59,130,246,.45);
+    color:#f5c542;font-size:36px;line-height:1}
+  h1{margin:0;font-size:clamp(28px,6vw,44px);letter-spacing:.06em;
+    background:linear-gradient(92deg,#ffd93d 0%,#ff8a5c 22%,#ff7eb6 44%,#c4b5fd 66%,#6ee7ff 84%,#6ee7a0 100%);
+    -webkit-background-clip:text;background-clip:text;
+    -webkit-text-fill-color:transparent;color:transparent}
+  h1 .gold{-webkit-text-fill-color:transparent;color:transparent}
+  .sub{margin:10px 0 0;font-size:15px;font-weight:700;
+    background:linear-gradient(92deg,#6ee7ff,#6ee7a0 45%,#ffd93d 75%,#ff7eb6);
+    -webkit-background-clip:text;background-clip:text;
+    -webkit-text-fill-color:transparent;color:transparent}
+  .meta{margin-top:14px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+  .pill{border:1px solid rgba(255,217,61,.6);color:#ffd93d;border-radius:999px;
+    padding:6px 14px;font-size:13px;font-weight:700;background:rgba(255,217,61,.08)}
+  .pill.blue{border-color:rgba(110,231,255,.55);color:#6ee7ff;background:rgba(37,99,235,.12)}
+  .meta .pill:nth-child(2){border-color:rgba(255,126,182,.6);color:#ff9ec7;background:rgba(255,126,182,.09)}
+  .meta .pill:nth-child(3){border-color:rgba(110,231,160,.55);color:#6ee7a0;background:rgba(110,231,160,.08)}
+  .meta .pill:nth-child(4){border-color:rgba(196,181,253,.6);color:#cdbffc;background:rgba(167,139,250,.10)}
+  .actions{margin-top:18px}
+  button{font:inherit;cursor:pointer;min-height:44px;padding:10px 22px;border-radius:12px;
+    border:1px solid #f5c542;background:linear-gradient(180deg,#3a2c07,#1c1503);
+    color:#ffd93d;font-weight:700}
+  button:active{transform:translateY(1px)}
+  section{margin-top:38px}
+  .sec-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;
+    border-bottom:1px solid rgba(96,165,250,.35);padding-bottom:10px}
+  h2{margin:0;font-size:clamp(20px,4.5vw,27px);color:#ffd93d;letter-spacing:.04em}
+  .sec-head span{color:#6ee7ff;font-size:14px;font-weight:600}
+  section:nth-of-type(1) h2{color:#ffd93d}
+  section:nth-of-type(1) .sec-head span{color:#ff9ec7}
+  section:nth-of-type(2) h2{color:#6ee7a0}
+  section:nth-of-type(2) .sec-head span{color:#6ee7ff}
+  section:nth-of-type(3) h2{color:#ff9ec7}
+  section:nth-of-type(3) .sec-head span{color:#cdbffc}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px;margin-top:16px}
+  .grid.wide{grid-template-columns:repeat(auto-fill,minmax(330px,1fr))}
+  a.card{display:flex;gap:14px;align-items:flex-start;text-decoration:none;color:inherit;
+    min-height:72px;padding:16px;border-radius:16px;
+    background:linear-gradient(160deg,rgba(23,42,96,.72),rgba(8,12,30,.92));
+    border:1px solid rgba(96,165,250,.38);
+    transition:border-color .15s,background .15s}
+  a.card:hover,a.card:focus-visible{border-color:#f5c542;background:linear-gradient(160deg,rgba(38,58,124,.85),rgba(10,14,36,.95));outline:none}
+  .no{flex:0 0 auto;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;
+    border:1px solid rgba(245,197,66,.6);color:#f5c542;font-weight:800;font-size:15px;
+    background:rgba(245,197,66,.07)}
+  .txt{min-width:0;flex:1}
+  .name{font-size:17px;font-weight:800;line-height:1.35;color:#ffd93d;overflow-wrap:anywhere}
+  .url{margin-top:5px;font-size:13px;line-height:1.5;color:#6ee7ff;word-break:break-all}
+  .go{flex:0 0 auto;color:#ffd93d;font-size:18px;padding-top:8px}
+  /* 多彩輪替：名稱／URL／編號／箭頭同卡同色系，8 色循環 */
+  .grid a.card:nth-child(8n+1) .name,.grid a.card:nth-child(8n+1) .no,.grid a.card:nth-child(8n+1) .go{color:#ffd93d}
+  .grid a.card:nth-child(8n+1) .url{color:#ffb26b}
+  .grid a.card:nth-child(8n+1) .no{border-color:rgba(255,217,61,.65);background:rgba(255,217,61,.08)}
+  .grid a.card:nth-child(8n+2) .name,.grid a.card:nth-child(8n+2) .no,.grid a.card:nth-child(8n+2) .go{color:#6ee7ff}
+  .grid a.card:nth-child(8n+2) .url{color:#7dd3fc}
+  .grid a.card:nth-child(8n+2) .no{border-color:rgba(110,231,255,.6);background:rgba(110,231,255,.08)}
+  .grid a.card:nth-child(8n+3) .name,.grid a.card:nth-child(8n+3) .no,.grid a.card:nth-child(8n+3) .go{color:#ff9ec7}
+  .grid a.card:nth-child(8n+3) .url{color:#ffb3d1}
+  .grid a.card:nth-child(8n+3) .no{border-color:rgba(255,158,199,.6);background:rgba(255,158,199,.08)}
+  .grid a.card:nth-child(8n+4) .name,.grid a.card:nth-child(8n+4) .no,.grid a.card:nth-child(8n+4) .go{color:#6ee7a0}
+  .grid a.card:nth-child(8n+4) .url{color:#5eead4}
+  .grid a.card:nth-child(8n+4) .no{border-color:rgba(110,231,160,.6);background:rgba(110,231,160,.08)}
+  .grid a.card:nth-child(8n+5) .name,.grid a.card:nth-child(8n+5) .no,.grid a.card:nth-child(8n+5) .go{color:#cdbffc}
+  .grid a.card:nth-child(8n+5) .url{color:#a5b4fc}
+  .grid a.card:nth-child(8n+5) .no{border-color:rgba(205,191,252,.6);background:rgba(167,139,250,.10)}
+  .grid a.card:nth-child(8n+6) .name,.grid a.card:nth-child(8n+6) .no,.grid a.card:nth-child(8n+6) .go{color:#ffb26b}
+  .grid a.card:nth-child(8n+6) .url{color:#ffd93d}
+  .grid a.card:nth-child(8n+6) .no{border-color:rgba(255,178,107,.65);background:rgba(255,178,107,.08)}
+  .grid a.card:nth-child(8n+7) .name,.grid a.card:nth-child(8n+7) .no,.grid a.card:nth-child(8n+7) .go{color:#5eead4}
+  .grid a.card:nth-child(8n+7) .url{color:#6ee7a0}
+  .grid a.card:nth-child(8n+7) .no{border-color:rgba(94,234,212,.6);background:rgba(94,234,212,.08)}
+  .grid a.card:nth-child(8n+8) .name,.grid a.card:nth-child(8n+8) .no,.grid a.card:nth-child(8n+8) .go{color:#ff8a7a}
+  .grid a.card:nth-child(8n+8) .url{color:#fda4af}
+  .grid a.card:nth-child(8n+8) .no{border-color:rgba(255,138,122,.65);background:rgba(255,138,122,.08)}
+  footer{margin-top:46px;text-align:center;font-size:13px;line-height:1.8;font-weight:600}
+  footer .line1{background:linear-gradient(92deg,#ffd93d,#ff7eb6 45%,#6ee7ff);
+    -webkit-background-clip:text;background-clip:text;
+    -webkit-text-fill-color:transparent;color:transparent}
+  footer .line2{color:#6ee7a0}
+  footer .gold{color:#ffd93d}
+  @media (max-width:520px){
+    main{padding:20px 14px 48px}
+    .grid,.grid.wide{grid-template-columns:1fr}
+    a.card{padding:15px 14px}
+  }
+</style>
+</head>
+<body>
+<div class="stars" aria-hidden="true"></div>
+<main>
+  <header>
+    <div class="emblem" aria-hidden="true">✦</div>
+    <h1>路西法<span class="gold">家族</span>網站列表</h1>
+    <p class="sub">Luciffar Family — 點任一項直接開啟</p>
+    <div class="meta">
+      <span class="pill">版號 v3</span>
+      <span class="pill blue">家族五站＋2 英文版</span>
+      <span class="pill blue">遊戲廳 18 款</span>
+      <span class="pill blue">海外平台 2 個</span>
+    </div>
+    <div class="actions">
+      <button type="button" id="dl">⬇ 下載這份列表 HTML</button>
+    </div>
+  </header>
+
+  <section aria-labelledby="family">
+    <div class="sec-head"><h2 id="family">✦ 家族五站</h2><span>含字幕接圖與批次開圖英文版，共 7 條連結</span></div>
+    <div class="grid wide">
+      <a class="card" href="https://luciffar.github.io/" target="_blank" rel="noopener"><span class="no">1</span><span class="txt"><span class="name">路西法遊戲廳</span><div class="url">https://luciffar.github.io/</div></span><span class="go">↗</span></a>
+      <a class="card" href="https://luciffar.streamlit.app/" target="_blank" rel="noopener"><span class="no">2</span><span class="txt"><span class="name">路西法智庫：AI破曉晨星戰略指揮總部</span><div class="url">https://luciffar.streamlit.app/</div></span><span class="go">↗</span></a>
+      <a class="card" href="https://luciffar.github.io/sub" target="_blank" rel="noopener"><span class="no">3</span><span class="txt"><span class="name">路西法字幕接圖</span><div class="url">https://luciffar.github.io/sub</div></span><span class="go">↗</span></a>
+      <a class="card" href="https://luciffar.github.io/sub/en" target="_blank" rel="noopener"><span class="no">4</span><span class="txt"><span class="name">路西法字幕接圖英文版</span><div class="url">https://luciffar.github.io/sub/en</div></span><span class="go">↗</span></a>
+      <a class="card" href="https://luciffar.github.io/ptt" target="_blank" rel="noopener"><span class="no">5</span><span class="txt"><span class="name">路西法PTT文字上色站＋寵物無限城</span><div class="url">https://luciffar.github.io/ptt</div></span><span class="go">↗</span></a>
+      <a class="card" href="https://luciffar.github.io/pic/" target="_blank" rel="noopener"><span class="no">6</span><span class="txt"><span class="name">路西法批次開圖・批量開圖</span><div class="url">https://luciffar.github.io/pic/</div></span><span class="go">↗</span></a>
+      <a class="card" href="https://luciffar.github.io/pic/en" target="_blank" rel="noopener"><span class="no">7</span><span class="txt"><span class="name">路西法批次開圖英文版 Batch Image Viewer</span><div class="url">https://luciffar.github.io/pic/en</div></span><span class="go">↗</span></a>
+    </div>
+  </section>
+
+  <section aria-labelledby="games">
+    <div class="sec-head"><h2 id="games">✦ 遊戲廳 18 款</h2><span>都在 luciffar.github.io 之下</span></div>
+    <div class="grid">
+      <a class="card" href="https://luciffar.github.io/game/mahjong.html" target="_blank" rel="noopener"><span class="no">1</span><span class="txt"><span class="name">星盤立直麻將</span><div class="url">https://luciffar.github.io/game/mahjong.html</div></span><span class="go">↗</span></a>
+      <a class="card" href="https://luciffar.github.io/fish/" target="_blank" rel="noopener"><span class="no">2</span><span class="txt"><span class="name">捕魚機</span><div class="url">https://luciffar.github.io/fish/</div></span><span class="go">↗</span></a>
+      <a class="card" href="https://luciffar.github.io/sur/" target="_blank" rel="noopener"><span class="no">3</span><span class="txt"><span class="name">倖存者小英雄</span><div class="url">https://luciffar.github.io/sur/</div></span><span class="go">↗</span></a>
+      <a class="card" href="https://luciffar.github.io/game/gemstone.html" target="_blank" rel="noopener"><span class="no">4</span><span class="txt"><span class="name">寶石星盤</span><div class="url">https://luciffar.github.io/game/gemstone.html</div></span><span class="go">↗</span></a>
+      <a class="card" href="https://luciffar.github.io/game/gardan.html" target="_blank" rel="noopener"><span class="no">5</span><span class="txt"><span class="name">花園守衛戰</span><div class="url">https://luciffar.github.io/game/gardan.html</div></span><span class="go">↗</span></a>
+      <a class="card" href="https://luciffar.github.io/hero/" target="_blank" rel="noopener"><span class="no">6</span><span class="txt"><span class="name">守城小英雄</span><div class="url">https://luciffar.github.io/hero/</div></span><span class="go">↗</span></a>
+      <a class="card" href="https://luciffar.github.io/game/fruit.html" target="_blank" rel="noopener"><span class="no">7</span><span class="txt"><span class="name">水果合成大作戰</span><div class="url">https://luciffar.github.io/game/fruit.html</div></span><span class="go">↗</span></a>
+      <a class="card" href="https://luciffar.github.io/game/brick.html" target="_blank" rel="noopener"><span class="no">8</span><span class="txt"><span class="name">星芒打磚塊</span><div class="url">https://luciffar.github.io/game/brick.html</div></span><span class="go">↗</span></a>
+      <a class="card" href="https://luciffar.github.io/game/pinball.html" target="_blank" rel="noopener"><span class="no">9</span><span class="txt"><span class="name">星盤彈珠台</span><div class="url">https://luciffar.github.io/game/pinball.html</div></span><span class="go">↗</span></a>
+      <a class="card" href="https://luciffar.github.io/game/autochess.html" target="_blank" rel="noopener"><span class="no">10</span><span class="txt"><span class="name">小英雄自動戰棋</span><div class="url">https://luciffar.github.io/game/autochess.html</div></span><span class="go">↗</span></a>
+      <a class="card" href="https://luciffar.github.io/game/magic.html" target="_blank" rel="noopener"><span class="no">11</span><span class="txt"><span class="name">星盤魔法商店</span><div class="url">https://luciffar.github.io/game/magic.html</div></span><span class="go">↗</span></a>
+      <a class="card" href="https://luciffar.github.io/game/labyrinth.html" target="_blank" rel="noopener"><span class="no">12</span><span class="txt"><span class="name">星盤迷宮塔防</span><div class="url">https://luciffar.github.io/game/labyrinth.html</div></span><span class="go">↗</span></a>
+      <a class="card" href="https://luciffar.github.io/game/archery.html" target="_blank" rel="noopener"><span class="no">13</span><span class="txt"><span class="name">星芒節奏</span><div class="url">https://luciffar.github.io/game/archery.html</div></span><span class="go">↗</span></a>
+      <a class="card" href="https://luciffar.github.io/game/2048.html" target="_blank" rel="noopener"><span class="no">14</span><span class="txt"><span class="name">星盤2048</span><div class="url">https://luciffar.github.io/game/2048.html</div></span><span class="go">↗</span></a>
+      <a class="card" href="https://luciffar.github.io/game/snake.html" target="_blank" rel="noopener"><span class="no">15</span><span class="txt"><span class="name">星蛇大作戰</span><div class="url">https://luciffar.github.io/game/snake.html</div></span><span class="go">↗</span></a>
+      <a class="card" href="https://luciffar.github.io/game/barrage.html" target="_blank" rel="noopener"><span class="no">16</span><span class="txt"><span class="name">星芒彈幕</span><div class="url">https://luciffar.github.io/game/barrage.html</div></span><span class="go">↗</span></a>
+      <a class="card" href="https://luciffar.github.io/game/tower.html" target="_blank" rel="noopener"><span class="no">17</span><span class="txt"><span class="name">星盤爬塔</span><div class="url">https://luciffar.github.io/game/tower.html</div></span><span class="go">↗</span></a>
+      <a class="card" href="https://luciffar.github.io/game/miko.html" target="_blank" rel="noopener"><span class="no">18</span><span class="txt"><span class="name">星夜巫女</span><div class="url">https://luciffar.github.io/game/miko.html</div></span><span class="go">↗</span></a>
+    </div>
+  </section>
+
+  <section aria-labelledby="overseas">
+    <div class="sec-head"><h2 id="overseas">✦ 海外平台</h2><span>寶石星盤英文版 Gem Astrolabe</span></div>
+    <div class="grid wide">
+      <a class="card" href="https://luciffar.itch.io/gem-astrolabe" target="_blank" rel="noopener"><span class="no">1</span><span class="txt"><span class="name">itch.io — Gem Astrolabe</span><div class="url">https://luciffar.itch.io/gem-astrolabe</div></span><span class="go">↗</span></a>
+      <a class="card" href="https://gamejolt.com/games/gem-astrolabe/1131845" target="_blank" rel="noopener"><span class="no">2</span><span class="txt"><span class="name">Game Jolt — Gem Astrolabe</span><div class="url">https://gamejolt.com/games/gem-astrolabe/1131845</div></span><span class="go">↗</span></a>
+    </div>
+  </section>
+
+  <footer>
+    <span class="gold">✦</span> <span class="line1">路西法家族網站列表 v3</span> <span class="gold">✦</span><br>
+    <span class="line2">共 27 條直連：家族 7 ＋ 遊戲 18 ＋ 海外 2</span>
+  </footer>
+</main>
+<script>
+document.getElementById('dl').addEventListener('click', function () {
+  var html = '<!doctype html>\n' + document.documentElement.outerHTML;
+  var blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'luciffar_family_sites_v3.html';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+});
+</script>
+</body>
+</html>
