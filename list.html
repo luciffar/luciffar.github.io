@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:,">
-<title>路西法家族網站列表 v4</title>
+<title>路西法家族網站列表 v5</title>
 <style>
   *{box-sizing:border-box}
   html{-webkit-text-size-adjust:100%}
@@ -111,12 +111,14 @@
   .grid a.card:nth-child(8n+8) .name,.grid a.card:nth-child(8n+8) .no,.grid a.card:nth-child(8n+8) .go{color:#ff8a7a}
   .grid a.card:nth-child(8n+8) .url{color:#fda4af}
   .grid a.card:nth-child(8n+8) .no{border-color:rgba(255,138,122,.65);background:rgba(255,138,122,.08)}
-  footer{margin-top:46px;text-align:center;font-size:13px;line-height:1.8;font-weight:600}
-  footer .line1{background:linear-gradient(92deg,#ffd93d,#ff7eb6 45%,#6ee7ff);
-    -webkit-background-clip:text;background-clip:text;
-    -webkit-text-fill-color:transparent;color:transparent}
-  footer .line2{color:#6ee7a0}
-  footer .gold{color:#ffd93d}
+  /* v5 頁尾照家族範本：為什麼：跟家族站統一金字版權加回最上面。怎麼測：捲到底三行置中，點回最上面回頂部，手機金字不溢出 */
+  footer{
+    margin-top:46px;border-top:1px solid #f0c040;padding:14px 8px 34px;background:#050607;text-align:center;font-family:monospace;
+  }
+  footer .copy{color:#f0c040;font-size:clamp(15px,4.5vw,20px);font-weight:bold}
+  footer .copy-zh{color:#fff;font-size:15px;margin-top:4px}
+  footer .to-top{display:inline-block;color:#00e5ff;text-decoration:none;font-size:17px;font-weight:bold;margin-top:10px;padding:6px 16px;border:1px solid #00e5ff;border-radius:999px}
+  footer .to-top:hover{filter:brightness(1.3)}
   @media (max-width:520px){
     main{padding:20px 14px 48px}
     .grid,.grid.wide{grid-template-columns:1fr}
@@ -126,14 +128,14 @@
 </head>
 <body>
 <div class="stars" aria-hidden="true"></div>
-<main>
+<main id="top">
   <header>
     <div class="emblem" aria-hidden="true">✦</div>
     <h1>路西法<span class="gold">家族</span>網站列表</h1>
     <p class="sub">Luciffar Family — 點任一項直接開啟</p>
     <div class="meta">
-      <span class="pill">版號 v4</span>
-      <span class="pill blue">家族五站＋2 英文版</span>
+      <span class="pill">版號 v5</span>
+      <span class="pill blue">家族六站＋2 英文版</span>
       <span class="pill blue">遊戲廳 18 款</span>
       <span class="pill blue">海外平台 1 個</span>
     </div>
@@ -143,15 +145,16 @@
   </header>
 
   <section aria-labelledby="family">
-    <div class="sec-head"><h2 id="family">✦ 家族五站</h2><span>含字幕接圖與批次開圖英文版，共 7 條連結</span></div>
+    <div class="sec-head"><h2 id="family">✦ 家族六站</h2><span>含字幕接圖與批次開圖英文版，共 8 條連結</span></div>
     <div class="grid wide">
       <a class="card" href="https://luciffar.github.io/" target="_blank" rel="noopener"><span class="no">1</span><span class="txt"><span class="name">路西法遊戲廳</span><div class="url">https://luciffar.github.io/</div></span><span class="go">↗</span></a>
-      <a class="card" href="https://luciffar.streamlit.app/" target="_blank" rel="noopener"><span class="no">2</span><span class="txt"><span class="name">路西法智庫：AI破曉晨星戰略指揮總部</span><div class="url">https://luciffar.streamlit.app/</div></span><span class="go">↗</span></a>
-      <a class="card" href="https://luciffar.github.io/sub" target="_blank" rel="noopener"><span class="no">3</span><span class="txt"><span class="name">路西法字幕接圖</span><div class="url">https://luciffar.github.io/sub</div></span><span class="go">↗</span></a>
-      <a class="card" href="https://luciffar.github.io/sub/en" target="_blank" rel="noopener"><span class="no">4</span><span class="txt"><span class="name">路西法字幕接圖英文版</span><div class="url">https://luciffar.github.io/sub/en</div></span><span class="go">↗</span></a>
-      <a class="card" href="https://luciffar.github.io/ptt" target="_blank" rel="noopener"><span class="no">5</span><span class="txt"><span class="name">路西法PTT文字上色站＋寵物無限城</span><div class="url">https://luciffar.github.io/ptt</div></span><span class="go">↗</span></a>
+      <a class="card" href="https://luciffar.github.io/ptt" target="_blank" rel="noopener"><span class="no">2</span><span class="txt"><span class="name">路西法PTT文字上色站</span><div class="url">https://luciffar.github.io/ptt</div></span><span class="go">↗</span></a>
+      <a class="card" href="https://luciffar.github.io/pet" target="_blank" rel="noopener"><span class="no">3</span><span class="txt"><span class="name">寵物無限城</span><div class="url">https://luciffar.github.io/pet</div></span><span class="go">↗</span></a>
+      <a class="card" href="https://luciffar.github.io/sub" target="_blank" rel="noopener"><span class="no">4</span><span class="txt"><span class="name">路西法字幕接圖</span><div class="url">https://luciffar.github.io/sub</div></span><span class="go">↗</span></a>
+      <a class="card" href="https://luciffar.github.io/sub/en" target="_blank" rel="noopener"><span class="no">5</span><span class="txt"><span class="name">路西法字幕接圖英文版</span><div class="url">https://luciffar.github.io/sub/en</div></span><span class="go">↗</span></a>
       <a class="card" href="https://luciffar.github.io/pic/" target="_blank" rel="noopener"><span class="no">6</span><span class="txt"><span class="name">路西法批次開圖・批量開圖</span><div class="url">https://luciffar.github.io/pic/</div></span><span class="go">↗</span></a>
       <a class="card" href="https://luciffar.github.io/pic/en" target="_blank" rel="noopener"><span class="no">7</span><span class="txt"><span class="name">路西法批次開圖英文版 Batch Image Viewer</span><div class="url">https://luciffar.github.io/pic/en</div></span><span class="go">↗</span></a>
+      <a class="card" href="https://luciffar.streamlit.app/" target="_blank" rel="noopener"><span class="no">8</span><span class="txt"><span class="name">路西法智庫：AI破曉晨星戰略指揮總部</span><div class="url">https://luciffar.streamlit.app/</div></span><span class="go">↗</span></a>
     </div>
   </section>
 
@@ -187,8 +190,9 @@
   </section>
 
   <footer>
-    <span class="gold">✦</span> <span class="line1">路西法家族網站列表 v4</span> <span class="gold">✦</span><br>
-    <span class="line2">共 26 條直連：家族 7 ＋ 遊戲 18 ＋ 海外 1</span>
+    <div class="copy">© 2026 LUCIFFAR AI. All rights reserved.</div>
+    <div class="copy-zh">路西法AI家族版權所有</div>
+    <a class="to-top" href="#top">⬆ 回最上面</a>
   </footer>
 </main>
 <script>
@@ -197,7 +201,7 @@ document.getElementById('dl').addEventListener('click', function () {
   var blob = new Blob([html], { type: 'text/html;charset=utf-8' });
   var a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = 'luciffar_family_sites_v4.html';
+  a.download = 'luciffar-family-list-v5.html';
   document.body.appendChild(a);
   a.click();
   a.remove();
