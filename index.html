@@ -74,7 +74,7 @@
   }
   .nav{
     max-width:1440px; margin:0 auto; padding:10px 20px;
-    display:flex; align-items:center; gap:12px; flex-wrap:nowrap;
+    display:flex; align-items:center; gap:12px; flex-wrap:wrap;
   }
   .brand{display:flex; align-items:center; gap:12px; text-decoration:none; min-height:44px}
   .brand img{width:44px;height:44px;object-fit:cover;border-radius:50%;border:1px solid var(--gold-dim)}
@@ -97,10 +97,21 @@
   nav a:hover{filter:brightness(1.25)}
   nav a.active{color:var(--gold);border-bottom-color:var(--gold);text-shadow:none}
   nav a:nth-child(1).active{color:#ffffff;border-bottom-color:#ffffff;text-shadow:0 0 12px rgba(255,255,255,.65)}
-  .nav-tools{display:flex;gap:8px;margin-left:14px}
+  /* v1.7.3 導覽列套家族範本 pic-v23：版號放左上遊戲廳旁、收合按鈕在 logo 右邊紅箭頭固定、家族藥丸放第二排可收合、EN 放第一排連 /en。為什麼：跟家族站統一。怎麼測：按收合第二排消失變家族、再按展開；EN 點了去 /en；窄視窗藥丸換行不溢出 */
+  #ver{color:var(--gold);font-family:"Share Tech Mono",monospace;font-size:14px;align-self:center;padding:0 2px}
+  #navToggle{background:transparent;color:var(--gold);border:1px solid var(--gold-dim);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:bold;cursor:pointer;white-space:nowrap;margin-left:4px}
+  .navArrow{color:#f33;font-size:18px;font-weight:900;text-shadow:0 0 8px rgba(255,51,51,.9);vertical-align:-2px}
+  .nav-en{text-decoration:none;font-weight:900;font-size:14px;min-height:44px;display:inline-flex;align-items:center;padding:8px 13px;border:1px solid var(--cyan);border-radius:999px;white-space:nowrap;background:rgba(0,0,0,.35);color:var(--cyan)}
+  .nav-en:hover{filter:brightness(1.3)}
+  .nav-tools{display:flex;gap:8px;flex-wrap:wrap;order:3;width:100%;justify-content:flex-end}
+  .nav-tools.closed{display:none}
   .nav-tools a{text-decoration:none;font-weight:900;font-size:14px;min-height:44px;display:inline-flex;align-items:center;padding:8px 13px;border:1px solid;border-radius:999px;white-space:nowrap;background:rgba(0,0,0,.35)}
-  .nav-tools a.tool-sub{color:#4da3ff;border-color:#4da3ff}
+  .nav-tools a.tool-pet{color:#c44dff;border-color:#c44dff;text-shadow:0 0 8px rgba(196,77,255,.9);box-shadow:0 0 10px rgba(196,77,255,.55)}
   .nav-tools a.tool-ptt{color:#1dff5a;border-color:#1dff5a}
+  .nav-tools a.tool-sub{color:#4da3ff;border-color:#4da3ff}
+  .nav-tools a.tool-pic{color:var(--gold);border-color:var(--gold)}
+  .nav-tools a.tool-think{color:#ff6b9d;border-color:#ff6b9d}
+  .nav-tools a.tool-list{color:#fff;border-color:#fff}
   .nav-tools a:hover{filter:brightness(1.3)}
   @media (max-width:1180px){
     .nav{flex-wrap:wrap}
@@ -277,12 +288,14 @@
   .about-panel p{color:#cfd3cb;line-height:1.95;margin:0 0 12px;font-size:16px;max-width:46em}
   .about-panel p:last-child{margin-bottom:0}
   .about-panel strong{color:var(--gold)}
+  /* v1.7.4 頁尾照 pet-city-v65 範本：為什麼：跟家族站統一金字版權加回最上面，舊 Operational 行拿掉。怎麼測：捲到底三行置中，點回最上面滑回頂部，手機金字不溢出 */
   footer{
-    border-top:1px solid var(--line);
-    padding:24px 0 34px;color:var(--faint);font-size:13px;
-    display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;
+    margin-top:12px;border-top:1px solid #f0c040;padding:14px 8px 34px;background:#050607;text-align:center;font-family:monospace;
   }
-  footer .ok{color:var(--green)}
+  footer .copy{color:#f0c040;font-size:clamp(15px,4.5vw,20px);font-weight:bold}
+  footer .copy-zh{color:#fff;font-size:15px;margin-top:4px}
+  footer .to-top{display:inline-block;color:#00e5ff;text-decoration:none;font-size:17px;font-weight:bold;margin-top:10px;padding:6px 16px;border:1px solid #00e5ff;border-radius:999px}
+  footer .to-top:hover{filter:brightness(1.3)}
 
   @media (max-width:900px){
     .hero-inner{grid-template-columns:1fr;padding:36px 0 44px;gap:8px}
@@ -351,7 +364,9 @@
         <span class="zh">路西法遊戲廳</span><br />
         <span class="en mono">LuciffarPlay</span>
       </span>
+      <span id="ver">v1.7.5</span>
     </a>
+    <button id="navToggle" type="button">收合 <span class="navArrow">◀</span></button>
     <nav aria-label="主導覽">
       <a href="#top" data-spy="top" class="active"><span class="nav-ico" aria-hidden="true">🛸</span>遊戲大廳</a>
       <a href="#games" data-spy="games"><span class="nav-ico" aria-hidden="true">🎮</span>遊戲庫</a>
@@ -359,12 +374,21 @@
       <a href="#aiRobot" data-spy="aiRobot" id="aiRobotNavLink"><span class="nav-ico" aria-hidden="true">🤖</span>AI機器人</a>
       <a href="#about" data-spy="about"><span class="nav-ico" aria-hidden="true">📜</span>關於本站</a>
     </nav>
+    <a class="nav-en" href="https://luciffar.github.io/en/" target="_blank" rel="noopener">EN ↗</a>
     <div class="nav-tools" aria-label="路西法家族工具站">
-      <a class="tool-sub" href="https://luciffar.github.io/sub" target="_blank" rel="noopener" title="路西法字幕接圖">🎬 字幕接圖 ↗</a>
-      <a class="tool-ptt" href="https://luciffar.github.io/ptt" target="_blank" rel="noopener" title="路西法PTT文字上色站＋寵物無限城">🐾 PTT文字上色＋寵物無限城 ↗</a>
+      <a class="tool-pet" href="https://luciffar.github.io/pet" target="_blank" rel="noopener">🏰 寵物無限城 ↗</a>
+      <a class="tool-ptt" href="https://luciffar.github.io/ptt" target="_blank" rel="noopener">🐾 PTT文字上色站 ↗</a>
+      <a class="tool-sub" href="https://luciffar.github.io/sub" target="_blank" rel="noopener">🎬 字幕接圖 ↗</a>
+      <a class="tool-pic" href="https://luciffar.github.io/pic/" target="_blank" rel="noopener">🖼 路西法批次開圖 ↗</a>
+      <a class="tool-think" href="https://luciffar.streamlit.app/" target="_blank" rel="noopener">🧠 路西法智庫 ↗</a>
+      <a class="tool-list" href="https://luciffar.github.io/list.html" target="_blank" rel="noopener">📋 家族列表 ↗</a>
     </div>
   </div>
 </header>
+<script>
+/* v1.7.3 收合只藏第二排家族藥丸，段落導覽與 EN 不動 */
+(function(){var t=document.getElementById('navToggle'),n=document.querySelector('.nav-tools');t.onclick=function(){var c=n.classList.toggle('closed');t.innerHTML=(c?'家族':'收合')+' <span class="navArrow">◀</span>';};})();
+</script>
 
 <main>
   <!-- ===== 遊戲大廳 ===== -->
@@ -375,7 +399,7 @@
         <p class="sys mono">&gt; DAWNSTAR ARCADE // SYSTEM ONLINE</p>
         <h1>路西法遊戲廳<span class="en-title mono">LuciffarPlay: Dawnstar Arcade</span></h1>
         <p class="red">自製小遊戲大廳：免費線上玩，免下載</p>
-        <p class="ver mono">SYSTEM VERSION: 1.7.2 &nbsp;|&nbsp; 18 GAMES ONLINE</p>
+        <p class="ver mono">SYSTEM VERSION: 1.7.5 &nbsp;|&nbsp; 18 GAMES ONLINE</p>
         <div class="hero-actions">
           <a class="btn btn-white" href="#games">▶ 開始遊玩</a>
           <a class="btn btn-ghost" href="#about">關於本站</a>
@@ -661,10 +685,21 @@
     <details class="updates-panel" id="updatesDetails">
       <summary>
         <h2 class="updates-title">📢 最近更新</h2>
-        <span class="updates-latest">最新：2026-12-23 精緻2D動畫版《路西法倖存者》開發中</span>
+        <span class="updates-latest">最新：2026-12-26 路西法AI家族列表一覽，全方面服務一次看</span>
         <span class="updates-arrow" aria-hidden="true">▾</span>
       </summary>
       <div class="updates-body">
+        <p class="update-date mono">2026-12-26</p>
+        <ul>
+          <li>🏰 <a href="https://luciffar.github.io/list.html" target="_blank" rel="noopener"><strong>路西法AI家族列表一覽</strong></a>：遊戲廳不只是遊戲廳。家族各站分工合作，從玩遊戲、養寵物、做圖、接字幕到 AI 工具，提供全方面的服務，導覽列第二排一按就到，全部免費、免下載、開網頁就能用。</li>
+          <li>🏰 <a href="https://luciffar.github.io/pet" target="_blank" rel="noopener">寵物無限城</a>：自己拼一隻寵物，換背景、做動作，生成專屬寵物圖貼回來上牆保存，下次開站還在。</li>
+          <li>🐾 <a href="https://luciffar.github.io/ptt" target="_blank" rel="noopener">PTT文字上色站</a>：BBS 彩色字編輯，雙色、反白、LED 特效，一鍵複製貼回 PTT 就有效果。</li>
+          <li>🎬 <a href="https://luciffar.github.io/sub" target="_blank" rel="noopener">字幕接圖</a>：【影片台詞】截圖接成長圖，字幕一行一行接好，教學圖、劇情圖一次完成。</li>
+          <li>🖼 <a href="https://luciffar.github.io/pic/" target="_blank" rel="noopener">路西法批次開圖</a>：可貼上 txt 網址清單（imgur、urusai 等）一次載入整批圖；直式整批滑鼠滾動閱覽、橫式單張閱覽，支援鍵盤看圖；五種星等評分選圖，可匯出，拖拉開圖也行。</li>
+          <li>🧠 <a href="https://luciffar.streamlit.app/" target="_blank" rel="noopener">路西法智庫</a>：AI 工具總部，各種實用小工具集中地。</li>
+          <li>📋 <a href="https://luciffar.github.io/list.html" target="_blank" rel="noopener">家族列表</a>：家族全站一覽表，找不到站先來這裡查。</li>
+          <li>🛸 本站<a href="https://luciffar.github.io/" target="_blank" rel="noopener">路西法遊戲廳</a>：18 款免費小遊戲，主推《星盤立直麻將》，不會打也有智能教練教你。</li>
+        </ul>
         <p class="update-date mono">2026-12-23</p>
         <ul>
           <li>🎨 精緻2D動畫版《路西法倖存者 Luciffar Survivor》開發中：基於《倖存者小英雄》骨架改版製作中，CUTE, EASY &amp; CHILL，敬請期待！</li>
@@ -768,8 +803,9 @@
   </section>
 
   <footer>
-    <span class="mono">LuciffarPlay | Operational | <span class="ok">All Systems Online</span></span>
-    <span>© 2026 路西法遊戲廳 LuciffarPlay</span>
+    <div class="copy">© 2026 LUCIFFAR AI. All rights reserved.</div>
+    <div class="copy-zh">路西法AI家族版權所有</div>
+    <a class="to-top" href="#top">⬆ 回最上面</a>
   </footer>
 </main>
 
