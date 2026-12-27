@@ -364,7 +364,7 @@
         <span class="zh">路西法遊戲廳</span><br />
         <span class="en mono">LuciffarPlay</span>
       </span>
-      <span id="ver">v1.7.5</span>
+      <span id="ver">v200</span>
     </a>
     <button id="navToggle" type="button">收合 <span class="navArrow">◀</span></button>
     <nav aria-label="主導覽">
@@ -386,8 +386,29 @@
   </div>
 </header>
 <script>
-/* v1.7.3 收合只藏第二排家族藥丸，段落導覽與 EN 不動 */
-(function(){var t=document.getElementById('navToggle'),n=document.querySelector('.nav-tools');t.onclick=function(){var c=n.classList.toggle('closed');t.innerHTML=(c?'家族':'收合')+' <span class="navArrow">◀</span>';};})();
+/* v1.7.6 點第一排任一按鈕自動收合家族第二排
+   為什麼：點段落導覽後家族藥丸還開著佔高度，跳到段落還要手動收
+   改成什麼：logo、5 個段落連結、EN 被點時一律加 closed 並把按鈕文字同步成「家族」；已收合時維持收合不切換；手動按「家族」仍可展開
+   怎麼測：展開狀態點遊戲庫，家族排消失且按鈕變家族；再點最近更新仍維持收合；按家族展開後點 EN 也自動收合 */
+(function(){
+  var t=document.getElementById('navToggle');
+  var n=document.querySelector('.nav-tools');
+  function sync(){
+    var c=n.classList.contains('closed');
+    t.innerHTML=(c?'家族':'收合')+' <span class="navArrow">◀</span>';
+  }
+  t.onclick=function(){
+    n.classList.toggle('closed');
+    sync();
+  };
+  var tops=document.querySelectorAll('.brand, nav a, .nav-en');
+  tops.forEach(function(el){
+    el.addEventListener('click',function(){
+      n.classList.add('closed');
+      sync();
+    });
+  });
+})();
 </script>
 
 <main>
@@ -399,7 +420,7 @@
         <p class="sys mono">&gt; DAWNSTAR ARCADE // SYSTEM ONLINE</p>
         <h1>路西法遊戲廳<span class="en-title mono">LuciffarPlay: Dawnstar Arcade</span></h1>
         <p class="red">自製小遊戲大廳：免費線上玩，免下載</p>
-        <p class="ver mono">SYSTEM VERSION: 1.7.5 &nbsp;|&nbsp; 18 GAMES ONLINE</p>
+        <p class="ver mono">SYSTEM VERSION: 1.7.6 &nbsp;|&nbsp; 18 GAMES ONLINE</p>
         <div class="hero-actions">
           <a class="btn btn-white" href="#games">▶ 開始遊玩</a>
           <a class="btn btn-ghost" href="#about">關於本站</a>
