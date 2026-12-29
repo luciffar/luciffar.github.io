@@ -49,7 +49,7 @@
    （不寫入存檔）、分段曲線、兵種參數表換皮（預留精靈圖欄位）、
    存檔碼＋JSON匯出入、清除進度二次確認、DEV面板與報告、
    120BPM重鼓點音樂、程式特效動畫。存檔相容v1。 */
-const W=1920,H=1080,WALL_Y=800,SAVE_KEY="luciffar_ragnarok_final_campaign_save",VER="v71";
+const W=1920,H=1080,WALL_Y=800,SAVE_KEY="luciffar_ragnarok_final_campaign_save",VER="v73";
 const cv=document.getElementById("game"),ctx=cv.getContext("2d");
 let viewScale=1,viewX=0,viewY=0,zoom=1; /* 中鍵滾輪縮放戰場，點中鍵回復 */
 function resize(){
@@ -66,7 +66,7 @@ document.addEventListener("gesturestart",e=>e.preventDefault());
 
 /* ---------- 存檔：只存基礎數值，戰力永遠即時換算 ---------- */
 const DEF={coins:0,level:1,maxLv:1,up:{radius:0,rate:0,dmg:0,burn:0},v8migrated:true,v10migrated:true,
-  skills:{archer:1,range:0,atk:0,bounce:0,burn:0,rapid:0,crit:0,critdmg:0,cavalry:0,mageally:0},mage:false,unitMode:"phys",unlocked:["bow"],muted:true,musicOn:false,sfxOn:false,musicVol:70,sfxVol:70}; /* v17預設音效關閉 */
+  skills:{archer:1,range:0,atk:0,bounce:0,burn:0,rapid:0,crit:0,critdmg:0,cavalry:0,mageally:0,poison:0},mage:false,unitMode:"phys",unlocked:["bow"],muted:true,musicOn:false,sfxOn:false,musicVol:70,sfxVol:70}; /* v17預設音效關閉 */
 let S=JSON.parse(JSON.stringify(DEF));
 try{const raw=localStorage.getItem(SAVE_KEY);
   if(raw){const d=migrateV10(migrateV8(JSON.parse(raw)));S=Object.assign(JSON.parse(JSON.stringify(DEF)),d);
@@ -172,23 +172,25 @@ const SHOP=[ /* v20：商城只留弓箭手+1，價格10/20/30/40，上限5人 *
   {id:"archer",unlockLv:1,name:"弓箭手 +1",desc:"多一個弓箭手，射速 +1/秒",gainPct:0,max:5},
   {id:"atk",unlockLv:5,name:"攻擊力 +0.25",desc:"每箭傷害 +0.25（Lv5 第19關）",gainPct:0,max:5},
   {id:"bounce",unlockLv:6,name:"彈射箭",desc:"彈到圈內另一隻，傷害25%→125%",gainPct:0,max:5},
-  {id:"burn",unlockLv:11,name:"燃燒箭",desc:"命中點燃4秒，每2秒跳傷，離圈照燒",gainPct:0,max:4},
+  {id:"burn",unlockLv:11,name:"燃燒箭",desc:"命中點燃4秒，每2秒跳傷，離圈照燒",gainPct:0,max:3} /* v72封頂Lv3 */,
   {id:"rapid",unlockLv:16,name:"急速箭",desc:"射速 +12%（上限 4 級）",gainPct:0,max:4},
   {id:"crit",unlockLv:18,name:"暴擊箭",desc:"暴擊率 +10%（上限 1 級）" /* v66先封頂Lv1 */,gainPct:0,max:1},
   {id:"critdmg",unlockLv:26,name:"暴傷箭",desc:"暴擊傷害 +50%（上限 1 級）",gainPct:0,max:1},
   {id:"cavalry",unlockLv:31, /* v70改31關 */name:"騎兵衝鋒",desc:"開場5匹馬由下往上衝，撞到8傷害（上限 1 級）",gainPct:0,max:1}, /* v67 */
   {id:"range",unlockLv:20,name:"攻擊圈加大",desc:"攻擊圈半徑 +20%（上限 1 級）",gainPct:0,max:1}, /* v70 */
-  {id:"mageally",unlockLv:37,name:"魔法師",desc:"站城牆一起打，威力1.2倍弓箭手（上限 1 級）",gainPct:0,max:1} /* v71 */
+  {id:"mageally",unlockLv:37,name:"魔法師",desc:"站城牆一起打，威力1.2倍弓箭手（上限 1 級）",gainPct:0,max:1}, /* v71 */
+  {id:"poison",unlockLv:39,name:"中毒箭",desc:"命中上毒5秒，每秒跳-1（上限 1 級）",gainPct:0,max:1} /* v72 */
 ];
+function poisonLv(){return Math.min(1,Math.max(0,(S.skills&&S.skills.poison)||0));}
 function mageAllyLv(){return Math.min(1,Math.max(0,(S.skills&&S.skills.mageally)||0));}
 function cavLv(){return Math.min(1,Math.max(0,(S.skills&&S.skills.cavalry)||0));}
 function critLv(){return Math.min(4,Math.max(0,(S.skills&&S.skills.crit)||0));}
 function critDmgLv(){return Math.min(4,Math.max(0,(S.skills&&S.skills.critdmg)||0));}
 function rapidLv(){return Math.min(4,Math.max(0,(S.skills&&S.skills.rapid)||0));}
-function burnLv(){return Math.min(4,Math.max(0,(S.skills&&S.skills.burn)||0));}
+function burnLv(){return Math.min(3,Math.max(0,(S.skills&&S.skills.burn)||0));}
 function bounceLv(){return Math.min(5,Math.max(0,(S.skills&&S.skills.bounce)||0));}
 function atkLv(){return Math.min(5,Math.max(0,(S.skills&&S.skills.atk)||0));}
-function shopLv(it){return it.id==="archer"?archerCount():it.id==="range"?rangeLv():it.id==="atk"?atkLv():it.id==="bounce"?bounceLv():it.id==="burn"?burnLv():it.id==="rapid"?rapidLv():it.id==="crit"?critLv():it.id==="critdmg"?critDmgLv():it.id==="cavalry"?cavLv():it.id==="mageally"?mageAllyLv():it.id==="mage"?(S.mage?1:0):S.up[it.id];}
+function shopLv(it){return it.id==="archer"?archerCount():it.id==="range"?rangeLv():it.id==="atk"?atkLv():it.id==="bounce"?bounceLv():it.id==="burn"?burnLv():it.id==="rapid"?rapidLv():it.id==="crit"?critLv():it.id==="critdmg"?critDmgLv():it.id==="cavalry"?cavLv():it.id==="mageally"?mageAllyLv():it.id==="poison"?poisonLv():it.id==="mage"?(S.mage?1:0):S.up[it.id];}
 function shopPrice(it,off){ /* v10統整公式：綁本關需求，不綁玩家戰力 */
   if(it.id==="range")return 200; /* v70 200金 */ /* v32便宜練滿固定變數 */
   if(it.id==="atk")return [50,80,120,180,600][atkLv()]||600; /* v57 50/80/120/180/600，Lv5第19關開放 */
@@ -198,7 +200,8 @@ function shopPrice(it,off){ /* v10統整公式：綁本關需求，不綁玩家�
   if(it.id==="crit")return [200,600,1000,1600] /* v64 Lv1 200金 */[critLv()]||1600;
   if(it.id==="critdmg")return [300,600,1000,1600][critDmgLv()]||1600;
   if(it.id==="cavalry")return 500;
-  if(it.id==="mageally")return 800; /* v71 800金 */ /* v67 Lv1 500金 */
+  if(it.id==="mageally")return 800;
+  if(it.id==="poison")return 1000; /* v72 1000金 */ /* v71 800金 */ /* v67 Lv1 500金 */
   if(it.id==="archer")return archerCount()*10; /* 第2人10金…第5人40金 */
   if(it.id==="mage")return 1200; /* 解鎖固定價 */
   return Math.max(1,Math.round(it.gainPct*reqPower(S.level)*0.17*Math.pow(1.05,shopLv(it)+(off||0))));}
@@ -214,6 +217,7 @@ function shopPowerGain(it){
   if(it.id==="critdmg")return critDmgLv()>=4?0:power()*0.03;
   if(it.id==="cavalry")return cavLv()>=1?0:25;
   if(it.id==="mageally")return mageAllyLv()>=1?0:power()*0.24;
+  if(it.id==="poison")return poisonLv()>=1?0:power()*0.15;
   if(it.id==="archer")return archerCount()>=5?0:10; /* 多1人戰力+10 */
   if(it.id==="mage")return 0;
   const up2=Object.assign({},S.up);up2[it.id]++;
@@ -536,6 +540,9 @@ function updateBattle(dt){
     for(const h of cavs){h.y-=720*dt;if(Math.random()<dt*30)dust(h.x,h.y,1);
       for(const e of enemies)if(e.alive&&!h.hit.has(e)&&Math.abs(e.x-h.x)<52&&Math.abs(e.y-h.y)<46){h.hit.add(e);hurt(e,8);}} /* v69騎兵8傷害秒小兵 */
     cavs=cavs.filter(h=>h.y>-80);}
+  if(poisonLv()>0)for(const e of enemies)if(e.alive&&e.poisonT>0){e.poisonT-=dt;e.poisonTick-=dt; /* v72中毒紫字冒泡 */
+    if(Math.random()<dt*10)parts.push({x:e.x+(Math.random()-0.5)*36*escale(e),y:e.y-18*escale(e),vx:(Math.random()-0.5)*16,vy:-46-Math.random()*30,t:0.7,col:"rgba(192,132,252,0.75)",r:3+Math.random()*5,grav:-30,dust:1});
+    if(e.poisonTick<=0){e.poisonTick+=1;floats.push({x:e.x,y:e.y-64*escale(e),txt:"-1",t:0.9,col:"#c084fc"});hurt(e,1*(1+(e.def||0)));}}
   timer-=dt;battle.elapsed+=dt;
   if(chainT>0){chainT-=dt;if(chainT<=0)chain=0;}
   const ceil=Math.ceil(timer);
@@ -604,7 +611,7 @@ function updateBattle(dt){
         burst(p.tx,p.ty,4,"#a9b878");if(Math.random()<0.35)dust(p.tx,p.ty+8,2);}
       for(const e of enemies)if(e.alive){
         const dx=e.x-p.tx,dy=(e.y-22*escale(e)-p.ty)*1.45;
-        if(dx*dx+dy*dy<splash*splash){let dmg=st.dmg*(p.dmgMul||1);if(critLv()>0&&Math.random()<0.10*critLv()){dmg*=1.5+0.5*critDmgLv();floats.push({x:e.x,y:e.y-80*escale(e),txt:"暴擊",t:0.8,col:"#ffd75e",big:1});}hurt(e,dmg);if(burnLv()>0&&e.alive&&e===p.tgt){if(e.burnT<=0)e.burnTick=2;e.burnT=4; /* v46燃燒4秒跳2次 */}} /* v45單隻點火：只有直接命中那隻燃燒，濺射不點火 */
+        if(dx*dx+dy*dy<splash*splash){let dmg=st.dmg*(p.dmgMul||1);if(critLv()>0&&Math.random()<0.10*critLv()){dmg*=1.5+0.5*critDmgLv();floats.push({x:e.x,y:e.y-80*escale(e),txt:"暴擊",t:0.8,col:"#ffd75e",big:1});}hurt(e,dmg);if(burnLv()>0&&e.alive&&e===p.tgt){if(e.burnT<=0)e.burnTick=2;e.burnT=4; /* v46燃燒4秒跳2次 */}if(poisonLv()>0&&e.alive&&e===p.tgt){if(!(e.poisonT>0))e.poisonTick=1;e.poisonT=5; /* v72上毒5秒 */}} /* v45單隻點火：只有直接命中那隻燃燒，濺射不點火 */
       }
       if(bounceLv()>0&&p.tgt){ /* v35彈射箭：只彈圈內最近的另一隻 */
         let best=null,bd=1e18;
@@ -1018,16 +1025,16 @@ function drawShop(){
   text("金幣 "+fmt(S.coins)+"　・　第 "+S.level+" 關",W/2,138,38,"#ffe9a8");
   SHOP.forEach((it,i)=>{
     const col=i%2,row=Math.floor(i/2);
-    const x=170+col*820,y=172+row*112,w=760,h=100; /* v70九格壓縮 */
+    const x=170+col*820,y=164+row*96,w=760,h=86; /* v70九格壓縮 */
     panel(x,y,w,h);
     const lv=shopLv(it),maxed=lv>=it.max,price=shopPrice(it);
     const gateLv=(it.id==="atk"||it.id==="bounce")&&lv>=4?19:it.id==="burn"&&lv===2?25:it.id==="burn"&&lv===3?30:0; /* v48燃燒Lv3第25關Lv4第30關 */
     const locked=S.level<(it.unlockLv||1)||(gateLv&&S.level<gateLv);
     text(it.name+"　Lv."+lv,x+34,y+34,36,locked?"#7c8aa8":"#ffffff","left");
-    text(it.desc,x+34,y+74,28,"#b9c6e4","left");
+    text(it.desc,x+34,y+62,26,"#b9c6e4","left");
     const gain=shopPowerGain(it);
     text(locked?("未開放（第 "+(gateLv||it.unlockLv)+" 關）"):maxed?"已達上限":("Lv "+lv+" / "+it.max),
-      x+34,y+104,26,locked?"#7c8aa8":"#4ade80","left");
+      x+34,y+84,24,locked?"#7c8aa8":"#4ade80","left");
     if(it.id==="mage"&&S.mage){
       button("unit2",x+w-300,y+16,262,86,
         S.unitMode==="mage"?"用物理線":"用魔法線",{size:34,action:()=>{
@@ -1045,10 +1052,11 @@ function drawShop(){
         else if(it.id==="critdmg")S.skills.critdmg=Math.min(4,critDmgLv()+n);
   else if(it.id==="cavalry")S.skills.cavalry=Math.min(1,cavLv()+n); /* v67 */
   else if(it.id==="mageally")S.skills.mageally=Math.min(1,mageAllyLv()+n); /* v71 */
+  else if(it.id==="poison")S.skills.poison=Math.min(1,poisonLv()+n); /* v72 */
         else if(it.id==="mage"){S.mage=true;S.unitMode="mage";}
         else S.up[it.id]=Math.min(it.max,S.up[it.id]+n);
         save();sBuy();};
-      if(it.id==="mage"||it.id==="archer"||it.id==="range"||it.id==="atk"||it.id==="bounce"||it.id==="burn"||it.id==="rapid"||it.id==="crit"||it.id==="critdmg"||it.id==="cavalry"||it.id==="mageally"||maxed /* v68騎兵單鈕未開放灰色 */){
+      if(it.id==="mage"||it.id==="archer"||it.id==="range"||it.id==="atk"||it.id==="bounce"||it.id==="burn"||it.id==="rapid"||it.id==="crit"||it.id==="critdmg"||it.id==="cavalry"||it.id==="mageally"||it.id==="poison"||maxed /* v68騎兵單鈕未開放灰色 */){
         button("buy_"+it.id,x+w-198,y+27,170,64,locked?"未開放":maxed?"MAX":"買 "+fmt(price)+" 金",
           {size:30,disabled:locked||maxed||S.coins<price,action:()=>buyN(1)}); /* v51按鈕縮小 */
       }else{
@@ -1077,13 +1085,14 @@ function shopTip(it){ /* v51完整說明 */
    archer:["弓箭手 +1","多一個弓箭手，射速 +1 發/秒","Lv2：10金　Lv3：20金","Lv4：30金　Lv5：40金（上限5人）"],
    atk:["攻擊力 +0.25","每箭傷害 +0.25","Lv1~4：50/80/120/180金，傷害1.25→2.0","Lv5：600金（第19關），傷害2.25"],
    bounce:["彈射箭","箭彈到圈內最近的另一隻怪","Lv1~4：80/120/180/200金，傷害25%→100%","Lv5：600金（第19關），傷害125%","彈射不點火"],
-   burn:["燃燒箭","命中點燃4秒，每2秒跳一次，離圈照燒","Lv1：160金，每跳-1，總傷2","Lv2：400金，每跳-2，總傷4","Lv3：800金（第25關），每跳-3，總傷6","Lv4：2500金（第30關），每跳-4，總傷8","只有直接命中那隻點火"],
+   burn:["燃燒箭","命中點燃4秒，每2秒跳一次，離圈照燒","Lv1：160金，每跳-1，總傷2","Lv2：400金，每跳-2，總傷4","Lv3：800金（第25關），每跳-3，總傷6","只有直接命中那隻點火"],
    rapid:["急速箭","全體射速 +12%/級","Lv1~4：200/400/800/1600金","射速 +12%/+24%/+36%/+48%"],
    crit:["暴擊箭（第18關開放）","暴擊率 +10%，暴擊傷害預設1.5倍","Lv1：200金（先封頂1級）","暴擊率 10%"],
    critdmg:["暴傷箭（第26關開放）","暴擊傷害 +50%","Lv1：300金（先封頂1級）","暴擊倍率 2.0倍"],
   cavalry:["騎兵衝鋒（第31關開放）","開場5匹馬集中中間由下往上衝","Lv1：500金（先封頂1級）","撞到的怪吃8傷害，冷卻10秒"],
   range:["攻擊圈加大（第20關開放）","攻擊圈半徑 +20%","Lv1：200金（先封頂1級）","半徑 100 → 120"],
-  mageally:["魔法師（第37關開放）","站城牆跟弓箭手一起打，丟火球","Lv1：800金（先封頂1級）","射速跟弓箭手一樣，威力1.2倍"]
+  mageally:["魔法師（第37關開放）","站城牆跟弓箭手一起打，丟火球","Lv1：800金（先封頂1級）","射速跟弓箭手一樣，威力1.2倍"],
+  poison:["中毒箭（第39關開放）","命中上毒5秒，紫色泡泡","Lv1：1000金（先封頂1級）","每秒跳-1，總傷5"]
   };
   return T[it.id]||[it.name,it.desc];
 }
@@ -1091,7 +1100,7 @@ function drawShopTip(){
   let hit=null;
   SHOP.forEach((it,i)=>{
     const col=i%2,row=Math.floor(i/2);
-    const x=170+col*820,y=172+row*112;
+    const x=170+col*820,y=164+row*96;
     if(mousePos.x>=x&&mousePos.x<=x+760&&mousePos.y>=y&&mousePos.y<=y+118)hit=it;
   });
   if(!hit)return;
@@ -1156,7 +1165,7 @@ function draw(){
       text("空白鍵或按鈕繼續",W/2,H/2+84,36,"#b9c6e4");}
     button("backtitle",24,112,128,64,"回標題",{size:30,action:askQuit});
     if(zoom!==1){ctx.fillStyle="rgba(255,255,255,0.75)";ctx.font="bold 30px sans-serif";
-      ctx.textAlign="right";ctx.fillText("縮放 "+Math.round(zoom*100)+"%（點中鍵回復）",W-24,H-24);}}
+      ctx.textAlign="right";ctx.fillText("縮放 "+Math.round(zoom*100)+"%（雙擊回復）",W-24,H-24);}}
   button("dev",24,24,128,72,"DEV",{size:34,action:()=>{devClearArm=false;openDev();}});
   if(confirmQuit)drawConfirmQuit();
   ctx.restore();
@@ -1447,7 +1456,8 @@ function buildReport(){
     ["暴傷",critDmgLv(),spent([300,600,1000,1600],critDmgLv())],
     ["騎兵",cavLv(),spent([500],cavLv())],
     ["範圍",rangeLv(),spent([200],rangeLv())],
-    ["魔法師",mageAllyLv(),spent([800],mageAllyLv())]
+    ["魔法師",mageAllyLv(),spent([800],mageAllyLv())],
+    ["中毒",poisonLv(),spent([1000],poisonLv())]
   ];
   lines.push("【技能花費】");
   costs.forEach(c=>lines.push(c[0]+" Lv."+c[1]+"：已花 "+fmt(c[2])));
@@ -1554,19 +1564,37 @@ function moveCircle(p){
   circle.y=Math.max(50,Math.min(WALL_Y-6,p.y));
 }
 let mousePos={x:-999,y:-999};
+const activePtrs=new Map();let pinchDist=0,pinchZoom=1,lastTapT=0,lastTapX=0,lastTapY=0; /* v73手機雙指捏合縮放 */
 cv.addEventListener("pointermove",e=>{
   mousePos=toGame(e,true);
+  if(activePtrs.has(e.pointerId))activePtrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(activePtrs.size>=2){ /* v73雙指捏合：只縮放，不移圈 */
+    const p=[...activePtrs.values()];
+    const d=Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y);
+    if(pinchDist>0&&state==="battle")zoom=Math.max(0.6,Math.min(1.8,pinchZoom*d/pinchDist));
+    return;}
   if(state==="battle"&&(e.pointerType==="mouse"||e.buttons>0))moveCircle(toGame(e));
 });
+function ptrEnd(e){activePtrs.delete(e.pointerId);if(activePtrs.size<2)pinchDist=0;}
+cv.addEventListener("pointerup",ptrEnd);
+cv.addEventListener("pointercancel",ptrEnd);
 cv.addEventListener("pointerdown",e=>{
   e.preventDefault();audioInit();
+  activePtrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(activePtrs.size>=2){ /* v73第二指放下：開始捏合，取消待觸發按鈕 */
+    const p=[...activePtrs.values()];
+    pinchDist=Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y);pinchZoom=zoom;pressedBtn=null;return;}
+  if(e.pointerType==="touch"&&state==="battle"){ /* v73雙擊回復縮放 */
+    const now=performance.now();
+    if(now-lastTapT<300&&Math.hypot(e.clientX-lastTapX,e.clientY-lastTapY)<60){zoom=1;lastTapT=0;return;}
+    lastTapT=now;lastTapX=e.clientX;lastTapY=e.clientY;}
   if(e.button===1){zoom=1;return;} /* 點中鍵回復縮放 */
   const p=toGame(e,true);
   for(let i=buttons.length-1;i>=0;i--){
     const b=buttons[i];
     if(p.x>=b.x&&p.x<=b.x+b.w&&p.y>=b.y&&p.y<=b.y+b.h){
       if(!b.disabled){pressedBtn=b.id;
-        setTimeout(()=>{pressedBtn=null;if(b.action)b.action();},90);}
+        setTimeout(()=>{if(pressedBtn!==b.id)return;pressedBtn=null;if(b.action)b.action();},90); /* v73捏合可取消 */}
       return;
     }
   }
