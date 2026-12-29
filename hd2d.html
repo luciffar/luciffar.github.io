@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HD-2D 九份夜景 v1</title>
+<style>
+body{margin:0;background:#05070f;color:#c0c0c0;font-family:monospace;text-align:center}
+canvas{display:block;margin:8px auto;max-width:98vw;background:#0a1024;border:2px solid #f0c040;image-rendering:pixelated}
+</style></head><body>
+<div>HD-2D 九份夜景 v1　方向鍵 / WASD 移動，上下是往深處走</div>
+<canvas id="c" width="960" height="540"></canvas>
+<script>
+var cv=document.getElementById('c'),x=cv.getContext('2d');
+var keys={},px=480,py=0.72; // py: 0=遠 1=近
+addEventListener('keydown',function(e){keys[e.key.toLowerCase()]=1;if(e.key.indexOf('Arrow')==0)e.preventDefault();});
+addEventListener('keyup',function(e){keys[e.key.toLowerCase()]=0;});
+function groundY(d){return 300+d*220;}
+function scale(d){return 0.45+d*0.85;}
+// 場景物件：wx 世界座標, d 深度, type
+var objs=[];
+for(var i=0;i<9;i++)objs.push({wx:i*260+60,d:0.18,type:'house'});
+for(var i=0;i<7;i++)objs.push({wx:i*340+180,d:0.55,type:'pole'});
+for(var i=0;i<5;i++)objs.push({wx:i*460+40,d:0.92,type:'pole'});
+function lantern(sx,sy,s,t){
+ var g=x.createRadialGradient(sx,sy,2,sx,sy,46*s);
+ g.addColorStop(0,'rgba(255,180,60,.55)');g.addColorStop(1,'rgba(255,180,60,0)');
+ x.fillStyle=g;x.beginPath();x.arc(sx,sy,46*s,0,7);x.fill();
+ x.fillStyle='#e33';x.beginPath();x.ellipse(sx,sy,13*s,16*s,0,0,7);x.fill();
+ x.fillStyle='#ffd76a';x.fillRect(sx-7*s,sy-3*s,14*s,6*s);
+}
+function drawObj(o,cam,t){
+ var s=scale(o.d),sx=o.wx-cam*(0.4+o.d*0.6),sy=groundY(o.d);
+ if(sx<-220||sx>1180)return;
+ if(o.type=='house'){
+  x.fillStyle='#2a1c2e';x.fillRect(sx-80*s,sy-120*s,160*s,120*s);
+  x.fillStyle='#171021';x.beginPath();x.moveTo(sx-95*s,sy-120*s);x.lineTo(sx,sy-165*s);x.lineTo(sx+95*s,sy-120*s);x.fill();
+  x.fillStyle='#ffca6a';
+  for(var r=0;r<2;r++)for(var c=0;c<3;c++)x.fillRect(sx-55*s+c*42*s,sy-95*s+r*45*s,24*s,28*s);
+  lantern(sx-70*s,sy-105*s,s*0.8,t);lantern(sx+70*s,sy-105*s,s*0.8,t);
+ }else{
+  x.fillStyle='#111';x.fillRect(sx-3*s,sy-170*s,6*s,170*s);
+  x.fillRect(sx-3*s,sy-170*s,42*s,5*s);
+  lantern(sx+36*s,sy-140*s+Math.sin(t/600+o.wx)*3*s,s,t);
+ }
+}
+function drawPlayer(cam,t,moving){
+ var s=scale(py),sx=px-cam,sy=groundY(py);
+ x.fillStyle='rgba(0,0,0,.45)';x.beginPath();x.ellipse(sx,sy,26*s,8*s,0,0,7);x.fill();
+ var bob=moving?Math.abs(Math.sin(t/110))*5*s:Math.sin(t/500)*1.5*s;
+ // Q版小人：大頭短腿
+ x.fillStyle='#2456c8';x.fillRect(sx-14*s,sy-52*s-bob,28*s,34*s); // 身體
+ x.fillStyle='#111';var sw=moving?Math.sin(t/110)*10*s:0;
+ x.fillRect(sx-13*s+sw,sy-20*s,10*s,20*s);x.fillRect(sx+3*s-sw,sy-20*s,10*s,20*s); // 腿
+ x.fillStyle='#ffd9b0';x.beginPath();x.arc(sx,sy-72*s-bob,24*s,0,7);x.fill(); // 頭
+ x.fillStyle='#222';x.beginPath();x.arc(sx,sy-82*s-bob,24*s,Math.PI,0);x.fill(); // 頭髮
+ x.fillStyle='#000';x.fillRect(sx-11*s,sy-74*s-bob,5*s,7*s);x.fillRect(sx+6*s,sy-74*s-bob,5*s,7*s);
+ x.fillStyle='rgba(255,120,150,.7)';x.beginPath();x.arc(sx-16*s,sy-63*s-bob,5*s,0,7);x.arc(sx+16*s,sy-63*s-bob,5*s,0,7);x.fill();
+}
+function tick(t){
+ var moving=0;
+ if(keys['arrowleft']||keys['a']){px-=3.4;moving=1;}
+ if(keys['arrowright']||keys['d']){px+=3.4;moving=1;}
+ if(keys['arrowup']||keys['w']){py-=0.006;moving=1;}
+ if(keys['arrowdown']||keys['s']){py+=0.006;moving=1;}
+ px=Math.max(40,Math.min(2100,px));py=Math.max(0.12,Math.min(0.98,py));
+ var cam=Math.max(0,Math.min(1250,px-480));
+ // 背景層：天空、月亮、山、海
+ var sky=x.createLinearGradient(0,0,0,540);sky.addColorStop(0,'#070d2b');sky.addColorStop(.6,'#1b2350');sky.addColorStop(1,'#33204a');
+ x.fillStyle=sky;x.fillRect(0,0,960,540);
+ x.fillStyle='#fff';
+ for(var i=0;i<70;i++){var sx=(i*137-cam*0.05)%960;x.globalAlpha=.4+((i*7)%10)/16;x.fillRect((sx+960)%960,(i*53)%210,2,2);}
+ x.globalAlpha=1;x.fillStyle='#f5eeda';x.beginPath();x.arc(830-cam*0.03,70,30,0,7);x.fill();
+ x.fillStyle='#101a3a';x.beginPath();x.moveTo(0,300);
+ for(var i=0;i<=12;i++)x.lineTo(i*90-((cam*0.15)%90),300-60-Math.abs(Math.sin(i*1.7))*90);
+ x.lineTo(960,300);x.fill();
+ x.fillStyle='rgba(120,180,255,.25)';x.fillRect(0,268,960,32); // 遠海反光
+ // 地面層：石階街道，透視線往消失點收
+ x.fillStyle='#241a33';x.fillRect(0,300,960,240);
+ x.strokeStyle='rgba(255,200,120,.16)';
+ for(var i=0;i<9;i++){var gy=300+i*i*3.4;x.beginPath();x.moveTo(0,gy);x.lineTo(960,gy);x.stroke();}
+ for(var i=-6;i<14;i++){x.beginPath();x.moveTo(480+(i*160-cam%160-480)*0.25,300);x.lineTo(i*160-(cam%160),540);x.stroke();}
+ // 中景層：物件與角色一起依深度排序，近的擋遠的
+ var list=objs.slice();list.push({d:py,player:1});
+ list.sort(function(a,b){return a.d-b.d;});
+ list.forEach(function(o){if(o.player)drawPlayer(cam,t,moving);else drawObj(o,cam,t);});
+ // 前景層：大燈籠串，捲最快，輕微模糊感用半透明大圓
+ for(var i=0;i<4;i++){var fx=((i*420-cam*1.5)%1680+1680)%1680-200;
+  x.strokeStyle='rgba(0,0,0,.8)';x.beginPath();x.moveTo(fx-160,-10);x.quadraticCurveTo(fx,70,fx+160,-10);x.stroke();
+  lantern(fx,58,1.7,t);}
+ // 光影層：暗角
+ var v=x.createRadialGradient(480,270,240,480,270,620);
+ v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(0,0,0,.5)');
+ x.fillStyle=v;x.fillRect(0,0,960,540);
+ requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+</script></body></html>
